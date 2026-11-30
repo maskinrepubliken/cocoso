@@ -48,10 +48,13 @@ const Hero = styled('header', {
 
 const Band = styled('div', {
   alignItems: 'center',
-  // A filling picture (a place) covers the whole band, edge to edge, at
-  // every width: the band has no padding and the picture no frame.
+  // A filling picture (a place) covers the band edge to edge, at every
+  // width: the band has no padding and the picture no frame. Beside a long
+  // text the picture stops growing and sits at the top with paper under
+  // it, rather than stretching into a thin strip down the whole card.
   '&:has(> [data-filled])': {
-    alignItems: 'stretch',
+    alignItems: 'flex-start',
+    background: 'var(--cocoso-papper)',
     padding: '0 !important',
   },
   // A framed picture on a narrow screen fills the top of the card instead
@@ -130,7 +133,7 @@ const Filled = styled('div', {
   aspectRatio: '16 / 10',
   overflow: 'hidden',
   width: '100%',
-  [WIDE]: { aspectRatio: 'auto', minHeight: '100%' },
+  [WIDE]: { aspectRatio: 'auto', height: '100%', maxHeight: '440px' },
   '& > *': {
     display: 'block',
     height: '100%',
