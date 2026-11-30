@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.14.0](https://github.com/maskinrepubliken/cocoso/compare/v5.12.0...v5.14.0) (2026-11-30)
+
+
+### Features
+
+* **deploy:** run data migrations as part of a deploy ([2501ce0](https://github.com/maskinrepubliken/cocoso/commit/2501ce057c27f03516ec8eb0921f20cb1d6f5b49))
+* **resources:** split long place descriptions into two cards ([1bb8560](https://github.com/maskinrepubliken/cocoso/commit/1bb85602bc56366c16436237f4d47699192da99a))
+
+
+### Bug Fixes
+
+* **deploy:** run migrations also when the image is already running ([fd76a4d](https://github.com/maskinrepubliken/cocoso/commit/fd76a4d38d56c11d43ec18e201af0ad1ee856c68))
+* **migrations:** let single-site run on users without notifications ([3828f9c](https://github.com/maskinrepubliken/cocoso/commit/3828f9c5b95bc32865cc730ec23fcd70914e913c))
+* **resources:** stop place pictures stretching beside long texts ([77c075c](https://github.com/maskinrepubliken/cocoso/commit/77c075c270c847e80c4f33453fd75fb5113dcbba))
+
 ## [5.13.0](https://github.com/maskinrepubliken/cocoso/compare/v5.12.0...v5.13.0) (2026-11-20)
 
 
