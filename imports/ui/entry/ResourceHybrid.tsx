@@ -438,6 +438,7 @@ export default function ResourceHybrid({
             </>
           }
           html={resource.description}
+          splitLongText
           subtitle={commerce?.tagline}
           meta={
             resource.capacity ? (

@@ -1,4 +1,10 @@
-import React, { useState } from 'react';
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import HTMLReactParser from 'html-react-parser';
 import DOMPurify from 'isomorphic-dompurify';
 import { Trans } from 'react-i18next';
@@ -17,8 +23,12 @@ import BackLink, { BackLinkData } from './BackLink';
 // request: a card at the top with the picture on a green band and beside it
 // what the entry is, then sections below in a column as wide as the card.
 
-export const WIDE = '@media (min-width: 760px)';
+const WIDE_QUERY = '(min-width: 760px)';
+export const WIDE = `@media ${WIDE_QUERY}`;
 const NARROW = '@media (max-width: 759px)';
+
+// How tall a filling picture grows beside the text on a wide screen
+const FILLED_MAX = 440;
 
 export const EntryPage = styled('div', {
   boxSizing: 'border-box',
@@ -78,6 +88,17 @@ const Band = styled('div', {
   [WIDE]: { padding: '2rem 1.5rem' },
 });
 
+// The rest of a long text, in a card of its own right under the top one
+const More = styled('section', {
+  backgroundColor: 'var(--cocoso-papper)',
+  borderRadius: '20px',
+  boxShadow: 'var(--cocoso-skugga)',
+  margin: '-1rem auto 2rem',
+  maxWidth: '980px',
+  padding: '1.5rem 1.25rem 1.75rem',
+  [WIDE]: { padding: '2rem 2.25rem 2.25rem' },
+});
+
 const About = styled('div', {
   display: 'flex',
   flexDirection: 'column',
@@ -133,7 +154,7 @@ const Filled = styled('div', {
   aspectRatio: '16 / 10',
   overflow: 'hidden',
   width: '100%',
-  [WIDE]: { aspectRatio: 'auto', height: '100%', maxHeight: '440px' },
+  [WIDE]: { aspectRatio: 'auto', height: '100%', maxHeight: `${FILLED_MAX}px` },
   '& > *': {
     display: 'block',
     height: '100%',
@@ -446,6 +467,52 @@ export function MorePictures({
   );
 }
 
+const BLOCKS = new Set([
+  'blockquote',
+  'div',
+  'figure',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'hr',
+  'ol',
+  'p',
+  'pre',
+  'table',
+  'ul',
+]);
+
+// The text's paragraphs: each block element on its own, and loose text and
+// inline elements between them gathered into one.
+const paragraphsOf = (html: string): React.ReactNode[][] => {
+  const parsed = HTMLReactParser(DOMPurify.sanitize(html));
+  const nodes = Array.isArray(parsed) ? parsed : [parsed];
+  const paragraphs: React.ReactNode[][] = [];
+  let loose: React.ReactNode[] | null = null;
+  nodes.forEach((node) => {
+    if (typeof node === 'string' && !node.trim()) {
+      return;
+    }
+    const type = React.isValidElement(node) ? node.type : null;
+    if (typeof type === 'string' && BLOCKS.has(type)) {
+      paragraphs.push([node]);
+      loose = null;
+    } else if (loose) {
+      loose.push(node);
+    } else {
+      loose = [node];
+      paragraphs.push(loose);
+    }
+  });
+  return paragraphs;
+};
+
+const useBrowserLayoutEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 interface EntryHeroProps {
   picture: React.ReactNode;
   chips?: React.ReactNode;
@@ -454,6 +521,10 @@ interface EntryHeroProps {
   meta?: React.ReactNode;
   // Sanitized and rendered as the body text.
   html?: string;
+  // On a wide screen, when the text has several paragraphs and makes the
+  // card taller than its filling picture, only the first paragraph stays
+  // beside the picture and the rest goes in a card of its own below.
+  splitLongText?: boolean;
   children?: React.ReactNode;
 }
 
@@ -464,23 +535,65 @@ export default function EntryHero({
   subtitle,
   meta,
   html,
+  splitLongText,
   children,
 }: EntryHeroProps) {
+  const paragraphs = useMemo(() => (html ? paragraphsOf(html) : []), [html]);
+  const splittable = Boolean(splitLongText) && paragraphs.length > 1;
+  const heroRef = useRef<HTMLElement>(null);
+  // The text the card is split for, so a changed text is measured anew
+  const [splitFor, setSplitFor] = useState<string | null>(null);
+  const split = splittable && splitFor === html;
+
+  useBrowserLayoutEffect(() => {
+    const hero = heroRef.current;
+    if (!splittable || !hero) {
+      return undefined;
+    }
+    const wide = window.matchMedia(WIDE_QUERY);
+    // Only the whole text is measured: once split, the card stays split
+    // while the screen is wide, so it does not flip back and forth.
+    const measure = () => {
+      if (!wide.matches) {
+        setSplitFor(null);
+      } else if (!hero.dataset.split && hero.offsetHeight > FILLED_MAX + 1) {
+        setSplitFor(html || null);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(hero);
+    wide.addEventListener('change', measure);
+    return () => {
+      observer.disconnect();
+      wide.removeEventListener('change', measure);
+    };
+  }, [splittable, html]);
+
+  const [first, ...rest] = paragraphs;
+
   return (
-    <Hero>
-      <Band>{picture}</Band>
-      <About>
-        <Title>{title}</Title>
-        {chips && <Chips>{chips}</Chips>}
-        {subtitle && <Subtitle>{subtitle}</Subtitle>}
-        {meta && <Meta>{meta}</Meta>}
-        {html && (
-          <RichText className="text-content">
-            {HTMLReactParser(DOMPurify.sanitize(html))}
-          </RichText>
-        )}
-        {children}
-      </About>
-    </Hero>
+    <>
+      <Hero data-split={split ? '' : undefined} ref={heroRef}>
+        <Band>{picture}</Band>
+        <About>
+          <Title>{title}</Title>
+          {chips && <Chips>{chips}</Chips>}
+          {subtitle && <Subtitle>{subtitle}</Subtitle>}
+          {meta && <Meta>{meta}</Meta>}
+          {paragraphs.length > 0 && (
+            <RichText className="text-content">
+              {split ? first : paragraphs.flat()}
+            </RichText>
+          )}
+          {children}
+        </About>
+      </Hero>
+      {split && (
+        <More>
+          <RichText className="text-content">{rest.flat()}</RichText>
+        </More>
+      )}
+    </>
   );
 }
