@@ -12,8 +12,8 @@ import { Chips, Meta, RichText, Title, WIDE, pictureOf } from './EntryHero';
 // the width of the screen that starts under the menu, the floor with its
 // two glows and woven grid, fading into the page at the bottom. Their
 // picture is part of that ground: blurred large into a glow of its own
-// colours behind the portrait, which sits sharp and round in the site's
-// green ring and opens whole in the lightbox. Beside it the name straight
+// colours behind the portrait, which sits sharp and round in soft rings
+// and opens whole in the lightbox. Beside it the name straight
 // on the ground, and what they do and how to reach them on a paper card.
 
 // As the start page's hero: under the floating menu
@@ -68,10 +68,10 @@ const Hero = styled('header', {
   },
 });
 
+// Centred above the name on a narrow screen, beside it on a wide one
 const Side = styled('div', {
-  justifySelf: 'start',
+  justifySelf: 'center',
   position: 'relative',
-  [WIDE]: { justifySelf: 'center' },
 });
 
 // The picture blurred into a soft round glow of its own colours around
@@ -91,18 +91,17 @@ const Glow = styled('i', {
   zIndex: -1,
 });
 
-// The round portrait in the plain dark green ring of the organizer
-// listing, in the site's own green (--cocoso-site-700, main.css) rather
-// than the picture's: a border on the circle itself, so no pale hairline
-// shows between ring and picture.
+// The round portrait in rings of paper and of its own lightest shades
 const Portrait = styled('div', {
   aspectRatio: '1 / 1',
-  background: 'var(--cocoso-site-700)',
-  border: '5px solid var(--cocoso-site-700)',
+  background: 'var(--cocoso-papper)',
   borderRadius: '50%',
-  boxShadow: '0 22px 44px -22px rgba(20, 20, 20, 0.55)',
-  boxSizing: 'border-box',
-  overflow: 'hidden',
+  boxShadow: [
+    '0 0 0 8px color-mix(in srgb, var(--cocoso-papper) 85%, transparent)',
+    '0 0 0 20px color-mix(in srgb, var(--cocoso-colors-theme-100) 55%, transparent)',
+    '0 0 0 34px color-mix(in srgb, var(--cocoso-colors-theme-50) 30%, transparent)',
+    '0 30px 60px -24px rgba(20, 20, 20, 0.5)',
+  ].join(', '),
   position: 'relative',
   width: '140px',
   [WIDE]: { width: '210px' },
