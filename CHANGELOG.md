@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.16.0](https://github.com/maskinrepubliken/cocoso/compare/v5.15.0...v5.16.0) (2026-12-01)
+
+
+### Features
+
+* **locations:** calmer place hero, page keeps the site's colours ([e6c5e83](https://github.com/maskinrepubliken/cocoso/commit/e6c5e830062ba8e6e83973a251041c71f2cf390f))
+* **locations:** give place pages the band hero, as a postcard ([f6a7abf](https://github.com/maskinrepubliken/cocoso/commit/f6a7abfa0c4717bf39dcd1ee845c7858bff0c94e))
+
 ## [5.15.0](https://github.com/maskinrepubliken/cocoso/compare/v5.14.0...v5.15.0) (2026-12-01)
 
 
