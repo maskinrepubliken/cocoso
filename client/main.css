@@ -9103,3 +9103,71 @@ button.commerce-item,
 .admin-menu-guide:hover {
   background: var(--cocoso-colors-theme-50);
 }
+
+/* A page wearing the colours of its picture (PictureColors.tsx). Typed, so
+   the browser can fade from the site's colours to the picture's. */
+@property --picture-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-accent-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-accent-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}

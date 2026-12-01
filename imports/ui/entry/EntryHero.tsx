@@ -225,7 +225,7 @@ export const Chip = styled('span', {
   },
 });
 
-const Title = styled('h1', {
+export const Title = styled('h1', {
   fontFamily: 'var(--cocoso-font-display)',
   fontSize: '2rem',
   fontVariationSettings: '"SOFT" 60',
@@ -402,7 +402,7 @@ interface PictureProps {
 
 // The entry's main picture; inside a LightboxProvider it opens large on a
 // click, marked with the count when the page has more than one.
-const pictureOf = ({ src, alt, seed }: PictureProps) => {
+export const pictureOf = ({ src, alt, seed }: PictureProps) => {
   const url = src ? getImageUrl(src, 'medium') || src : null;
   return url ? (
     <LightboxTrigger showCount src={src}>
