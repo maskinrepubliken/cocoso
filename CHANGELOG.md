@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.15.0](https://github.com/maskinrepubliken/cocoso/compare/v5.14.0...v5.15.0) (2026-12-01)
+
+
+### Features
+
+* **people:** bring back halo rings, centre organizer portrait on phones ([bbda348](https://github.com/maskinrepubliken/cocoso/commit/bbda348f04e9f60ef19eee6b0d62c1efde8b74d6))
+* **people:** color organizer pages from their profile picture ([dc53496](https://github.com/maskinrepubliken/cocoso/commit/dc53496381776cbe29d5a19772b8a0c9757a0cc6))
+* **people:** make the organizer hero part of the page background ([3d37a92](https://github.com/maskinrepubliken/cocoso/commit/3d37a928ea073911731657f381ef598d5a715a06))
+* **people:** open organizer portrait in lightbox, green ring, text card ([420b1ff](https://github.com/maskinrepubliken/cocoso/commit/420b1ff2899db00644be358fd1d11794b610953b))
+* **people:** show nothing when an organizer has no events ([a4c3893](https://github.com/maskinrepubliken/cocoso/commit/a4c3893a0e81ecabd93570468d8bba34f6010628))
+* **people:** tint the whole organizer page and settle on the halo card ([1202dd9](https://github.com/maskinrepubliken/cocoso/commit/1202dd93b5901c7de9652456819a64c581502e8e))
+* **settings:** colour the weekly overview's days by season ([d0eae7a](https://github.com/maskinrepubliken/cocoso/commit/d0eae7a9261d56855794a3cdcfe27356a6a7d667))
+* **settings:** give each season its own colour world ([2a94a19](https://github.com/maskinrepubliken/cocoso/commit/2a94a19930cceedde412e50861b27dff37381a3c))
+
 ## [5.14.0](https://github.com/maskinrepubliken/cocoso/compare/v5.12.0...v5.14.0) (2026-11-30)
 
 
