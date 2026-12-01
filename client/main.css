@@ -9232,6 +9232,9 @@ html {
   --picture-glod-a: var(--cocoso-season-glod-a);
   --picture-glod-b: var(--cocoso-season-glod-b);
   --picture-tavla: var(--cocoso-season-tavla);
+  /* The site's own green, for what keeps it on a page in other colours
+     (the portrait's ring on an organizer's page) */
+  --cocoso-site-700: var(--cocoso-colors-theme-700);
 }
 
 html.picture-colors {

@@ -4,6 +4,7 @@ import DOMPurify from 'isomorphic-dompurify';
 
 import { styled } from '/stitches.config';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
+import { LightboxProvider } from '/imports/ui/generic/Lightbox';
 
 import { Chips, Meta, RichText, Title, WIDE, pictureOf } from './EntryHero';
 
@@ -11,8 +12,9 @@ import { Chips, Meta, RichText, Title, WIDE, pictureOf } from './EntryHero';
 // the width of the screen that starts under the menu, the floor with its
 // two glows and woven grid, fading into the page at the bottom. Their
 // picture is part of that ground: blurred large into a glow of its own
-// colours behind the portrait, which sits sharp and round in soft rings,
-// with who they are beside it straight on the ground, no card.
+// colours behind the portrait, which sits sharp and round in the site's
+// green ring and opens whole in the lightbox. Beside it the name straight
+// on the ground, and what they do and how to reach them on a paper card.
 
 // As the start page's hero: under the floating menu
 const HOME = '@media (min-width: 960px)';
@@ -66,11 +68,10 @@ const Hero = styled('header', {
   },
 });
 
-// The rings reach 34px past the portrait: in line with the back link
 const Side = styled('div', {
   justifySelf: 'start',
-  marginLeft: '34px',
   position: 'relative',
+  [WIDE]: { justifySelf: 'center' },
 });
 
 // The picture blurred into a soft round glow of its own colours around
@@ -90,17 +91,18 @@ const Glow = styled('i', {
   zIndex: -1,
 });
 
-// The round portrait in rings of paper and of its own lightest shades
+// The round portrait in the plain dark green ring of the organizer
+// listing, in the site's own green (--cocoso-site-700, main.css) rather
+// than the picture's: a border on the circle itself, so no pale hairline
+// shows between ring and picture.
 const Portrait = styled('div', {
   aspectRatio: '1 / 1',
-  background: 'var(--cocoso-papper)',
+  background: 'var(--cocoso-site-700)',
+  border: '5px solid var(--cocoso-site-700)',
   borderRadius: '50%',
-  boxShadow: [
-    '0 0 0 8px color-mix(in srgb, var(--cocoso-papper) 85%, transparent)',
-    '0 0 0 20px color-mix(in srgb, var(--cocoso-colors-theme-100) 55%, transparent)',
-    '0 0 0 34px color-mix(in srgb, var(--cocoso-colors-theme-50) 30%, transparent)',
-    '0 30px 60px -24px rgba(20, 20, 20, 0.5)',
-  ].join(', '),
+  boxShadow: '0 22px 44px -22px rgba(20, 20, 20, 0.55)',
+  boxSizing: 'border-box',
+  overflow: 'hidden',
   position: 'relative',
   width: '140px',
   [WIDE]: { width: '210px' },
@@ -128,7 +130,20 @@ const About = styled('div', {
     lineHeight: 1.02,
     textWrap: 'balance',
   },
-  [`& ${RichText}`]: { color: 'var(--cocoso-mylla)', fontSize: '1.08rem' },
+});
+
+// What they do and how to reach them
+const Card = styled('div', {
+  backgroundColor: 'var(--cocoso-papper)',
+  borderRadius: '18px',
+  boxShadow: 'var(--cocoso-skugga)',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '0.75rem',
+  marginTop: '0.4rem',
+  padding: '1.25rem 1.25rem 1.4rem',
+  [WIDE]: { padding: '1.5rem 1.75rem 1.75rem' },
+  [`& ${RichText}`]: { fontSize: '1.05rem' },
 });
 
 interface OrganizerHeroProps {
@@ -156,33 +171,39 @@ export default function OrganizerHero({
 }: OrganizerHeroProps) {
   const glowUrl = src ? getImageUrl(src, 'small') || src : null;
   return (
-    <Band>
-      <Ground aria-hidden />
-      <Inner>
-        {topBar}
-        <Hero>
-          <Side>
-            {glowUrl && (
-              <Glow
-                aria-hidden
-                style={{ backgroundImage: `url("${glowUrl}")` }}
-              />
-            )}
-            <Portrait>{pictureOf({ src, alt: name, seed })}</Portrait>
-          </Side>
-          <About>
-            <Title>{name}</Title>
-            {chips && <Chips>{chips}</Chips>}
-            {meta && <Meta>{meta}</Meta>}
-            {html && (
-              <RichText className="text-content">
-                {HTMLReactParser(DOMPurify.sanitize(html))}
-              </RichText>
-            )}
-            {children}
-          </About>
-        </Hero>
-      </Inner>
-    </Band>
+    <LightboxProvider alt={name} images={[src]}>
+      <Band>
+        <Ground aria-hidden />
+        <Inner>
+          {topBar}
+          <Hero>
+            <Side>
+              {glowUrl && (
+                <Glow
+                  aria-hidden
+                  style={{ backgroundImage: `url("${glowUrl}")` }}
+                />
+              )}
+              <Portrait>{pictureOf({ src, alt: name, seed })}</Portrait>
+            </Side>
+            <About>
+              <Title>{name}</Title>
+              {chips && <Chips>{chips}</Chips>}
+              {(meta || html || children) && (
+                <Card>
+                  {meta && <Meta>{meta}</Meta>}
+                  {html && (
+                    <RichText className="text-content">
+                      {HTMLReactParser(DOMPurify.sanitize(html))}
+                    </RichText>
+                  )}
+                  {children}
+                </Card>
+              )}
+            </About>
+          </Hero>
+        </Inner>
+      </Band>
+    </LightboxProvider>
   );
 }
