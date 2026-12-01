@@ -33,7 +33,8 @@ const MATERIALS = `
 // board (tavla), the accent, and the theme's light shades (50–400: tints,
 // bands, chips, what is hovered) in the season's hue. The dark shades
 // (500–900) stay kommungrönt, only leaning with the season: olive in the
-// autumn, spruce in the winter.
+// autumn, spruce in the winter. The seven weekday tones of the weekly
+// overview are the season's too.
 // Every accent reads as small text on paper and on its own floor, and
 // every 500 carries white text (WCAG 2.1 AA, 4.5:1).
 interface SeasonColors {
@@ -48,6 +49,8 @@ interface SeasonColors {
   light: [number, number];
   // How far the dark shades turn from the theme's own hue
   darkTurn: number;
+  // The weekdays' tones in "Sker varje vecka", Sunday first (Date.getDay)
+  dagar: string[];
 }
 
 const SEASON_COLORS: Record<Season, SeasonColors> = {
@@ -62,6 +65,16 @@ const SEASON_COLORS: Record<Season, SeasonColors> = {
     accent: '#ad4f2c',
     light: [95, 50],
     darkTurn: 0,
+    // birch leaf, blossom, cowslip, grass, lilac, apricot; sage on Sunday
+    dagar: [
+      '#d6e6dc',
+      '#e4efcf',
+      '#f3d9df',
+      '#f1e7b8',
+      '#d3e7c4',
+      '#dfdbef',
+      '#f5dccb',
+    ],
   },
   // Sun-bleached meadow, sun and lake
   sommar: {
@@ -74,6 +87,16 @@ const SEASON_COLORS: Record<Season, SeasonColors> = {
     accent: '#a8462a',
     light: [48, 65],
     darkTurn: 4,
+    // sand, sun, lake, peach, meadow, rose hip, linden
+    dagar: [
+      '#e8dcc0',
+      '#f6e6a8',
+      '#c9e3ea',
+      '#f2d0b4',
+      '#d9e6b1',
+      '#f3d6c9',
+      '#cfe0c6',
+    ],
   },
   // Birch gold and rowan
   host: {
@@ -86,6 +109,16 @@ const SEASON_COLORS: Record<Season, SeasonColors> = {
     accent: '#a3421f',
     light: [32, 55],
     darkTurn: -23,
+    // stone, sand, clay, ochre, olive, sage, terracotta: the earth tones
+    dagar: [
+      '#cdc3b4',
+      '#e9dcc4',
+      '#e2c6a8',
+      '#d9c79a',
+      '#c9cfa4',
+      '#c3d1b8',
+      '#d8bfa9',
+    ],
   },
   // Frost, and lingon by candlelight
   vinter: {
@@ -98,6 +131,16 @@ const SEASON_COLORS: Record<Season, SeasonColors> = {
     accent: '#a3343e',
     light: [205, 35],
     darkTurn: 42,
+    // wool, frost, ice, slate, frosted spruce, lingon, moss under snow
+    dagar: [
+      '#e0d8c9',
+      '#d7e1ea',
+      '#c8d8e8',
+      '#d0d7e3',
+      '#c7dcd6',
+      '#e8cdd1',
+      '#d2dbc8',
+    ],
   },
 };
 
@@ -108,7 +151,10 @@ const seasonVars = (c: SeasonColors) => `
       --cocoso-season-glod-b: ${c.glodB};
       --cocoso-season-tavla: ${c.tavla};
       --cocoso-season-accent: ${c.accent};
-      --cocoso-linje: ${c.linje};`;
+      --cocoso-linje: ${c.linje};
+${c.dagar
+  .map((tone, day) => `      --cocoso-season-dag-${day}: ${tone};`)
+  .join('\n')}`;
 
 /**
  * Create a CSS string for the given theme.

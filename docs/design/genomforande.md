@@ -66,7 +66,9 @@ Klustret av 3D-ikoner i hero byts per årstid i `HomeHero.tsx`.
 - **Brödtext stannar i Arial/Helvetica.** Målsidan antydde Raleway för
   mer, men de långa texterna läser bättre i en neutral grotesk och
   tranemo.se gör likadant.
-- **Jordfärgerna i veckan är orörda.** De var redan rätt.
+- **Veckans dagfärger följer årstiden.** Jordfärgerna (sand, lera, ockra…)
+  är höstens; vår, sommar och vinter har egna sju toner
+  (`--cocoso-season-dag-0…6`, söndag först).
 - **Kalendern** tar händelsefärgerna från orternas färgvärldar
   (`--ev-ink`/`--ev-tint` per händelse). Veckovisa aktiviteter ritas
   konturerade med ett upprepningsmärke, engångshändelser fyllda. På

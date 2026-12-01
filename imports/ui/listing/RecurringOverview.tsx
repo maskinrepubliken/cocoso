@@ -20,19 +20,12 @@ import { describeDays, timeSpan } from './recurringText';
 // everything that recurs, shown once per weekday instead of one card per
 // date.
 
-// Each weekday has an earthy colour of its own; the text stays black and
-// the details green.
+// Each weekday has a colour of its own from the season's world
+// (--cocoso-season-dag-0…6, Sunday first, in globalStylesManager.ts); the
+// text stays black and the details green.
 const ink = '#151515';
-const earth: Record<number, string> = {
-  1: '#e9dcc4', // sand
-  2: '#e2c6a8', // clay
-  3: '#d9c79a', // ochre
-  4: '#c9cfa4', // olive
-  5: '#c3d1b8', // sage
-  6: '#d8bfa9', // terracotta
-  0: '#cdc3b4', // stone
-};
-export const dayColor = (weekday: number) => earth[weekday];
+export const dayColor = (weekday: number) =>
+  `var(--cocoso-season-dag-${weekday})`;
 
 // The notice board: woven texture in the season's colour, every event a
 // paper note held by a tegel pin.
