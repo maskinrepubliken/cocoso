@@ -9,10 +9,10 @@ export const SEASONS: Season[] = ['var', 'sommar', 'host', 'vinter'];
 // Each season's floor (--cocoso-season-golv), for what cannot read the CSS
 // variable: the browser's theme-color and the app manifest.
 export const SEASON_FLOOR: Record<Season, string> = {
-  var: '#e9f3dc',
-  sommar: '#edf3df',
-  host: '#eeeedb',
-  vinter: '#eceee7',
+  var: '#eef5e0',
+  sommar: '#f6f1dc',
+  host: '#f4e9d6',
+  vinter: '#e8eef3',
 };
 
 export function getSeason(date: Date = new Date()): Season {

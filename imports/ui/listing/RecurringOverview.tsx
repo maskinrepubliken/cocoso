@@ -38,7 +38,7 @@ export const dayColor = (weekday: number) => earth[weekday];
 // paper note held by a tegel pin.
 const Panel = styled('section', {
   backgroundImage:
-    'repeating-linear-gradient(0deg, rgba(30, 79, 27, 0.07) 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, rgba(30, 79, 27, 0.07) 0 1px, transparent 1px 7px)',
+    'repeating-linear-gradient(0deg, color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px, transparent 1px 7px)',
   borderRadius: 'var(--cocoso-radius-meny)',
   boxShadow: 'var(--cocoso-skugga)',
   color: 'var(--cocoso-mylla)',

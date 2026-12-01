@@ -43,14 +43,22 @@ Utöver skalan finns fasta material i samma `:root`:
 
 `getSeason(date)` ger `var | sommar | host | vinter` efter månad
 (mars–maj, juni–augusti, september–november, december–februari).
-Servern räknar per request och bakar in fyra variabler i `:root`;
+Servern räknar per request och bakar in årstidens färger i `:root`;
 klienten räknar om från sin egen klocka vid boot. `?season=vinter`
 på vilken URL som helst visar en annan årstid, för granskning.
 `data-season` ligger på wrappern och på `<html>`.
 
-Variablerna: `--cocoso-season-golv` (sidans bakgrund via temats
-`body.backgroundColor`), `--cocoso-season-glod-a/b` (hero), 
-`--cocoso-season-tavla` (Idag-rutan), `--cocoso-season-accent`.
+Varje årstid har en egen färgvärld (`SEASON_COLORS` i
+`globalStylesManager.ts`): vår med ljusgrönt och blom, sommar med
+solblekt äng, sol och sjö, höst med björkguld och rönn, vinter med frost
+och lingon. Variablerna: `--cocoso-season-golv` (sidans bakgrund via
+temats `body.backgroundColor`), `--cocoso-season-vav` (vävens linjer,
+blandad till 3–7 %), `--cocoso-linje`, `--cocoso-season-glod-a/b` (hero),
+`--cocoso-season-tavla` (Idag-rutan) och `--cocoso-season-accent`.
+Temats ljusa toner (`theme-50`–`400`) tar årstidens nyans; de mörka
+(`500`–`900`) är kommungrönt som lutar lite med årstiden (oliv på
+hösten, gran på vintern). Accenterna klarar 4.5:1 mot papper och sitt
+golv, och `500` bär vit text.
 Klustret av 3D-ikoner i hero byts per årstid i `HomeHero.tsx`.
 
 ## Avsteg från målsidan, och varför

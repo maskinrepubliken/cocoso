@@ -889,12 +889,12 @@ html {
   background-color: var(--cocoso-season-golv, var(--cocoso-colors-theme-50));
   background-image: repeating-linear-gradient(
       0deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     );
 }
@@ -1746,12 +1746,12 @@ body {
   background-color: transparent;
   background-image: repeating-linear-gradient(
       0deg,
-      rgba(30, 79, 27, 0.03) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 3%, transparent) 0 1px,
       transparent 1px 7px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(30, 79, 27, 0.03) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 3%, transparent) 0 1px,
       transparent 1px 7px
     );
   border: none;
@@ -3686,12 +3686,12 @@ body {
   background-color: var(--cocoso-colors-theme-100);
   background-image: repeating-linear-gradient(
       0deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     );
 }
@@ -3716,12 +3716,12 @@ body {
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(30, 79, 27, 0.07) 0 1px,
+      color-mix(in srgb, var(--cocoso-season-vav) 7%, transparent) 0 1px,
       transparent 1px 7px
     );
   -webkit-mask-image: linear-gradient(

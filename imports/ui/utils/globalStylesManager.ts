@@ -13,7 +13,6 @@ const MATERIALS = `
       --cocoso-papper: #fffdf7;
       --cocoso-mylla: #22302a;
       --cocoso-mylla-soft: #5c6b60;
-      --cocoso-linje: #d5dfc2;
       --cocoso-tegel: #ad4f2c;
       --cocoso-tegel-600: #8f4024;
       --cocoso-tegel-100: #f6dfd2;
@@ -29,35 +28,87 @@ const MATERIALS = `
       --cocoso-radius-meny: 14px;
 `;
 
-// Four seasons: the floor's tone, the two glows in the hero and the notice
-// board, and the accent (one step darker in winter so it holds against the
-// cold floor). Everything else stays the same across the year.
-const SEASON_VARS: Record<Season, string> = {
-  var: `
-      --cocoso-season-golv: #e9f3dc;
-      --cocoso-season-glod-a: #b9dba0;
-      --cocoso-season-glod-b: #f2e6b8;
-      --cocoso-season-tavla: #cfe4b4;
-      --cocoso-season-accent: #ad4f2c;`,
-  sommar: `
-      --cocoso-season-golv: #edf3df;
-      --cocoso-season-glod-a: #f1dc8a;
-      --cocoso-season-glod-b: #b9dba0;
-      --cocoso-season-tavla: #cfe4b4;
-      --cocoso-season-accent: #ad4f2c;`,
-  host: `
-      --cocoso-season-golv: #eeeedb;
-      --cocoso-season-glod-a: #d9c79a;
-      --cocoso-season-glod-b: #d8bfa9;
-      --cocoso-season-tavla: #d9c79a;
-      --cocoso-season-accent: #ad4f2c;`,
-  vinter: `
-      --cocoso-season-golv: #eceee7;
-      --cocoso-season-glod-a: #cfe0ea;
-      --cocoso-season-glod-b: #cdc3b4;
-      --cocoso-season-tavla: #cfe0ea;
-      --cocoso-season-accent: #a04a2b;`,
+// Four seasons, each with a colour world of its own: the floor and its
+// woven grid (vav), the lines, the two glows in the hero and the notice
+// board (tavla), the accent, and the theme's light shades (50–400: tints,
+// bands, chips, what is hovered) in the season's hue. The dark shades
+// (500–900) stay kommungrönt, only leaning with the season: olive in the
+// autumn, spruce in the winter.
+// Every accent reads as small text on paper and on its own floor, and
+// every 500 carries white text (WCAG 2.1 AA, 4.5:1).
+interface SeasonColors {
+  golv: string;
+  vav: string;
+  linje: string;
+  glodA: string;
+  glodB: string;
+  tavla: string;
+  accent: string;
+  // The light shades' hue and saturation
+  light: [number, number];
+  // How far the dark shades turn from the theme's own hue
+  darkTurn: number;
+}
+
+const SEASON_COLORS: Record<Season, SeasonColors> = {
+  // Fresh leaves and blossom
+  var: {
+    golv: '#eef5e0',
+    vav: '#1e4f1b',
+    linje: '#d3e2bf',
+    glodA: '#c5e3a6',
+    glodB: '#f6d6df',
+    tavla: '#d6ebbf',
+    accent: '#ad4f2c',
+    light: [95, 50],
+    darkTurn: 0,
+  },
+  // Sun-bleached meadow, sun and lake
+  sommar: {
+    golv: '#f6f1dc',
+    vav: '#6e5514',
+    linje: '#e3d9b5',
+    glodA: '#f5d77a',
+    glodB: '#a9d6e5',
+    tavla: '#f0dfa0',
+    accent: '#a8462a',
+    light: [48, 65],
+    darkTurn: 4,
+  },
+  // Birch gold and rowan
+  host: {
+    golv: '#f4e9d6',
+    vav: '#6e3c14',
+    linje: '#e2d2b6',
+    glodA: '#e8b878',
+    glodB: '#d9967a',
+    tavla: '#e6c99a',
+    accent: '#a3421f',
+    light: [32, 55],
+    darkTurn: -23,
+  },
+  // Frost, and lingon by candlelight
+  vinter: {
+    golv: '#e8eef3',
+    vav: '#1e375a',
+    linje: '#d3dde5',
+    glodA: '#c9dcec',
+    glodB: '#ecd2d4',
+    tavla: '#d3e1ec',
+    accent: '#a3343e',
+    light: [205, 35],
+    darkTurn: 42,
+  },
 };
+
+const seasonVars = (c: SeasonColors) => `
+      --cocoso-season-golv: ${c.golv};
+      --cocoso-season-vav: ${c.vav};
+      --cocoso-season-glod-a: ${c.glodA};
+      --cocoso-season-glod-b: ${c.glodB};
+      --cocoso-season-tavla: ${c.tavla};
+      --cocoso-season-accent: ${c.accent};
+      --cocoso-linje: ${c.linje};`;
 
 /**
  * Create a CSS string for the given theme.
@@ -67,13 +118,16 @@ export const getGlobalStyles = (
   theme: any,
   season: Season = getSeason()
 ): string => {
-  const hue = theme?.hue || 220;
-  // The light shades (50–400) use `hue`; the dark ones (500–900), used for
-  // text, buttons and details, can have a hue of their own.
-  // 500 is the lightest shade white text still reads on (WCAG 2.1 AA).
-  const saturation = Number(theme?.saturation) || 80;
-  const accentHue = theme?.accentHue || hue;
-  const accentSaturation = Number(theme?.accentSaturation) || saturation;
+  const colors = SEASON_COLORS[season] || SEASON_COLORS.var;
+  // The light shades (50–400) are the season's; the dark ones (500–900),
+  // used for text, buttons and details, the theme's own hue turned a
+  // little with the season. 500 is the lightest shade white text still
+  // reads on (WCAG 2.1 AA).
+  const [hue, saturation] = colors.light;
+  const themeHue = Number(theme?.hue) || 220;
+  const accentHue = (Number(theme?.accentHue) || themeHue) + colors.darkTurn;
+  const accentSaturation =
+    Number(theme?.accentSaturation) || Number(theme?.saturation) || 80;
   const variant = theme?.variant;
   const isGray = variant === 'gray';
   const bodyFontDefinition = `${
@@ -122,7 +176,7 @@ export const getGlobalStyles = (
       --cocoso-body-font-family: ${bodyFontDefinition};
 ${MATERIALS}
       --cocoso-season: ${season};
-${SEASON_VARS[season]}
+${seasonVars(colors)}
     }
 
     body {
