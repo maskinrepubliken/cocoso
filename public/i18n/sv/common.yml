@@ -346,9 +346,8 @@ locations:
     activities: På gång
     resources: Platser och lokaler
     groups: Grupper
-    inPlace: i {{ name }}
     seeAll: Visa alla
-    nothingYet: Inget här än. Bli först att lägga till något.
+    greetings: Hälsningar från {{ name }}
   grid:
     title: Vad händer på din ort?
     intro: Varje ort har en egen sida med det som händer just där.

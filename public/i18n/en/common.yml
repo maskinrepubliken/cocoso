@@ -349,9 +349,8 @@ locations:
     activities: What's on
     resources: Places and venues
     groups: Groups
-    inPlace: in {{ name }}
     seeAll: See all
-    nothingYet: Nothing here yet
+    greetings: Greetings from {{ name }}
   grid:
     title: What is on where you live?
     intro: Each place has a page of its own with what happens right there.

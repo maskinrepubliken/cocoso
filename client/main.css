@@ -5728,13 +5728,6 @@ body {
   min-width: 0;
 }
 
-.landing-title-place {
-  color: var(--cocoso-mylla-soft);
-  font-size: 1.1rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 .landing-more {
   align-self: center;
   background: var(--cocoso-papper);
@@ -5780,12 +5773,6 @@ body {
 
   .landing-title {
     font-size: 1.3rem;
-  }
-
-  .landing-title-place {
-    display: block;
-    font-size: 0.95rem;
-    white-space: normal;
   }
 }
 

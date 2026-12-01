@@ -5,7 +5,8 @@ import {
   type PictureTheme,
 } from '/imports/ui/utils/picturePalette';
 
-// The whole page in the colours of a picture, while the page is shown. The
+// The whole page in the colours of a picture (an organizer's) or of a
+// colour world (a place's), while the page is shown. The
 // picture's colours go on <html> as typed properties (--picture-*), and the
 // class there makes <body> take them as the site's own colours; main.css
 // has both and the fade. Leaving the page fades back to the site's colours
@@ -54,9 +55,11 @@ export function usePictureTheme(
   return read && read.src === src ? read.theme : undefined;
 }
 
-export default function usePictureColors(src?: string | null) {
-  const theme = usePictureTheme(src);
-
+/**
+ * The whole page in the given colours while it is shown: undefined keeps
+ * what is on screen (a picture still being read), null the site's own.
+ */
+export function usePageColors(theme: PictureTheme | null | undefined) {
   useEffect(() => {
     const root = document.documentElement;
     window.clearTimeout(letGo);
@@ -68,7 +71,7 @@ export default function usePictureColors(src?: string | null) {
   }, []);
 
   useEffect(() => {
-    // Keep the colours on screen while the next picture is read
+    // Keep the colours on screen while the next ones are found
     if (theme === undefined) {
       return;
     }
@@ -81,4 +84,9 @@ export default function usePictureColors(src?: string | null) {
       clear(root);
     }
   }, [theme]);
+}
+
+/** The whole page in the colours of a picture, once it is read. */
+export default function usePictureColors(src?: string | null) {
+  usePageColors(usePictureTheme(src));
 }

@@ -196,6 +196,20 @@ export function themeFromHues(
   return theme;
 }
 
+// What a place's page keeps of the season: the floor, the notice board,
+// the lines and the text. Only the theme, the accent and the glows take the
+// place's colour, so a place is seen in its season.
+const SEASON_KEPT = ['golv', 'tavla', 'linje', 'mylla', 'mylla-soft'];
+
+/** A place's page in its colour world's ink (a hex colour). */
+export function themeFromInk(ink: string): PictureTheme {
+  const rgb = [1, 3, 5].map((at) => parseInt(ink.slice(at, at + 2), 16));
+  const [h, s] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+  const theme = themeFromHues(h, s * 100, h, s * 100);
+  SEASON_KEPT.forEach((name) => delete theme[`--picture-${name}`]);
+  return theme;
+}
+
 /** The two hues of a picture's pixels, or null when it is all grey. */
 export function themeFromPixels(data: Uint8ClampedArray): PictureTheme | null {
   const buckets = huesOf(data);
