@@ -80,8 +80,10 @@ interface PublicContact {
 }
 
 // As wide as a place's page: the card and the sections use the page's
-// full width, not the narrower column of other entry pages
+// full width, not the narrower column of other entry pages, as the
+// band at the top (OrganizerHero) does
 const OrganizerPage = styled(EntryPage, {
+  paddingTop: 0,
   '& > header, & > section': { maxWidth: 'none' },
 });
 
@@ -346,7 +348,7 @@ export default function UserHybrid({
   );
 
   return (
-    <OrganizerPage>
+    <>
       <EntryMeta
         description={plainText(user.bio)}
         image={user.avatar?.src}
@@ -360,14 +362,7 @@ export default function UserHybrid({
         }}
       />
 
-      <EntryTopBar
-        backLink={
-          people?.isVisible
-            ? { label: people.label, value: sitePath('people') }
-            : undefined
-        }
-      />
-
+      {/* The band across the top, then the page's column under it */}
       <OrganizerHero
         chips={
           isOrganizer ? <Chip accent>{tc('people.organizer')}</Chip> : null
@@ -381,42 +376,57 @@ export default function UserHybrid({
         name={name}
         seed={user._id || user.username}
         src={user.avatar?.src}
+        topBar={
+          <EntryTopBar
+            backLink={
+              people?.isVisible
+                ? { label: people.label, value: sitePath('people') }
+                : undefined
+            }
+          />
+        }
       >
         <ContactLinks contact={user.publicContact} />
       </OrganizerHero>
 
-      {showsSubPage ? (
-        <Center mb="12">
-          <Box css={{ maxWidth: '600px' }} w="100%">
-            <Outlet />
-          </Box>
-        </Center>
-      ) : (
-        <>
-          <OrganizerEvents events={events} name={name} />
-          {/* Last, the place they are at: its own page's cards */}
-          {places?.main && (
-            <ResourceHybrid embedded resource={places.main} siteDoc={siteDoc} />
-          )}
-          {places?.others?.length ? (
-            <EntryColumn>
-              {/* The places they look after or are booked through */}
-              <SectionHead>
-                <h2>{tc('people.places')}</h2>
-              </SectionHead>
-              <PartCards>
-                {places.others.map((place) => (
-                  <PlaceCard
-                    key={place._id}
-                    place={place}
-                    to={sitePath('resources', place._id)}
-                  />
-                ))}
-              </PartCards>
-            </EntryColumn>
-          ) : null}
-        </>
-      )}
-    </OrganizerPage>
+      <OrganizerPage>
+        {showsSubPage ? (
+          <Center mb="12">
+            <Box css={{ maxWidth: '600px' }} w="100%">
+              <Outlet />
+            </Box>
+          </Center>
+        ) : (
+          <>
+            <OrganizerEvents events={events} name={name} />
+            {/* Last, the place they are at: its own page's cards */}
+            {places?.main && (
+              <ResourceHybrid
+                embedded
+                resource={places.main}
+                siteDoc={siteDoc}
+              />
+            )}
+            {places?.others?.length ? (
+              <EntryColumn>
+                {/* The places they look after or are booked through */}
+                <SectionHead>
+                  <h2>{tc('people.places')}</h2>
+                </SectionHead>
+                <PartCards>
+                  {places.others.map((place) => (
+                    <PlaceCard
+                      key={place._id}
+                      place={place}
+                      to={sitePath('resources', place._id)}
+                    />
+                  ))}
+                </PartCards>
+              </EntryColumn>
+            ) : null}
+          </>
+        )}
+      </OrganizerPage>
+    </>
   );
 }

@@ -7,60 +7,87 @@ import { getImageUrl } from '/imports/ui/utils/imageHelper';
 
 import { Chips, Meta, RichText, Title, WIDE, pictureOf } from './EntryHero';
 
-// The card at the top of an organizer's page. Their picture is the card's
-// ground: blurred large into a wash of its own colours, with the portrait
-// sharp and round in soft rings on it, and who they are on a paper card of
-// its own beside it (under it on a narrow screen).
+// The top of an organizer's page, made like the start page's hero: a band
+// the width of the screen that starts under the menu, the floor with its
+// two glows and woven grid, fading into the page at the bottom. Their
+// picture is part of that ground: blurred large into a glow of its own
+// colours behind the portrait, which sits sharp and round in soft rings,
+// with who they are beside it straight on the ground, no card.
 
-const Card = styled('header', {
-  borderRadius: '24px',
-  boxShadow: 'var(--cocoso-skugga)',
-  display: 'grid',
+// As the start page's hero: under the floating menu
+const HOME = '@media (min-width: 960px)';
+
+// Fading into the page at the bottom, the glow around the portrait too
+const FADE =
+  'linear-gradient(180deg, #000 calc(100% - 72px), transparent 100%)';
+
+const Band = styled('div', {
   isolation: 'isolate',
-  margin: '0 auto 2rem',
-  maxWidth: '980px',
+  maskImage: FADE,
+  WebkitMaskImage: FADE,
+  marginTop: '-104px',
   overflow: 'hidden',
-  padding: '0 0.75rem 0.75rem',
+  paddingTop: '112px',
   position: 'relative',
+  [HOME]: { marginTop: '-56px', paddingTop: '64px' },
+});
+
+// The ground, as .home-hero in main.css: the glows in the picture's colours
+const Ground = styled('div', {
+  backgroundColor: 'var(--cocoso-season-golv)',
+  backgroundImage: [
+    'radial-gradient(circle at 88% 12%, var(--cocoso-season-glod-a), transparent 42%)',
+    'radial-gradient(circle at 8% 100%, var(--cocoso-season-glod-b), transparent 40%)',
+    'repeating-linear-gradient(0deg, color-mix(in srgb, var(--cocoso-colors-theme-700) 7%, transparent) 0 1px, transparent 1px 7px)',
+    'repeating-linear-gradient(90deg, color-mix(in srgb, var(--cocoso-colors-theme-700) 7%, transparent) 0 1px, transparent 1px 7px)',
+  ].join(', '),
+  inset: 0,
+  position: 'absolute',
+  zIndex: -2,
+});
+
+const Inner = styled('div', {
+  boxSizing: 'border-box',
+  margin: '0 auto',
+  maxWidth: '1180px',
+  padding: '0 1rem 5.5rem',
+  [WIDE]: { paddingBottom: '6rem' },
+});
+
+const Hero = styled('header', {
+  display: 'grid',
+  gap: '2.25rem',
+  margin: '1.5rem auto 0',
   [WIDE]: {
     alignItems: 'center',
-    gridTemplateColumns: '300px minmax(0, 1fr)',
-    padding: '1rem 1rem 1rem 0',
+    gap: '3.5rem',
+    gridTemplateColumns: '260px minmax(0, 1fr)',
+    marginTop: '2rem',
   },
 });
 
-// The picture blurred into a wash of its own colours, tinted with the
-// theme taken from it, so it never fights the portrait.
-const Wash = styled('div', {
-  background:
-    'linear-gradient(135deg, var(--cocoso-colors-theme-200), var(--cocoso-colors-theme-400))',
-  inset: 0,
-  overflow: 'hidden',
-  position: 'absolute',
-  zIndex: -1,
-  '& > i': {
-    backgroundPosition: 'center',
-    backgroundSize: 'cover',
-    filter: 'blur(30px) saturate(1.35)',
-    inset: '-60px',
-    opacity: 0.8,
-    position: 'absolute',
-  },
-  '&::after': {
-    background:
-      'linear-gradient(160deg, color-mix(in srgb, var(--cocoso-colors-theme-100) 30%, transparent), color-mix(in srgb, var(--cocoso-colors-theme-300) 40%, transparent))',
-    content: '""',
-    inset: 0,
-    position: 'absolute',
-  },
-});
-
+// The rings reach 34px past the portrait: in line with the back link
 const Side = styled('div', {
-  alignItems: 'center',
-  display: 'flex',
-  justifyContent: 'center',
-  padding: '2.75rem 1rem 2.5rem',
-  [WIDE]: { padding: '2.5rem 1.5rem' },
+  justifySelf: 'start',
+  marginLeft: '34px',
+  position: 'relative',
+});
+
+// The picture blurred into a soft round glow of its own colours around
+// the portrait. No mask: a mask would cut the blur off at the box's edge.
+const Glow = styled('i', {
+  backgroundPosition: 'center',
+  backgroundSize: 'cover',
+  borderRadius: '50%',
+  filter: 'blur(48px) saturate(1.4)',
+  height: '210%',
+  left: '50%',
+  opacity: 0.65,
+  position: 'absolute',
+  top: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '210%',
+  zIndex: -1,
 });
 
 // The round portrait in rings of paper and of its own lightest shades
@@ -74,10 +101,9 @@ const Portrait = styled('div', {
     '0 0 0 34px color-mix(in srgb, var(--cocoso-colors-theme-50) 30%, transparent)',
     '0 30px 60px -24px rgba(20, 20, 20, 0.5)',
   ].join(', '),
-  flex: 'none',
   position: 'relative',
-  width: '160px',
-  [WIDE]: { width: '200px' },
+  width: '140px',
+  [WIDE]: { width: '210px' },
   '& > *': {
     borderRadius: '50%',
     display: 'block',
@@ -90,22 +116,27 @@ const Portrait = styled('div', {
 });
 
 const About = styled('div', {
-  backgroundColor: 'var(--cocoso-papper)',
-  borderRadius: '18px',
-  boxShadow: '0 18px 40px -26px rgba(20, 20, 20, 0.45)',
   display: 'flex',
   flexDirection: 'column',
-  gap: '0.75rem',
+  gap: '0.85rem',
   minWidth: 0,
-  padding: '1.5rem 1.25rem 1.75rem',
-  [WIDE]: { padding: '2rem 2.25rem 2.25rem' },
-  [`& ${Title}`]: { color: 'var(--cocoso-colors-theme-900)' },
+  [`& ${Title}`]: {
+    color: 'var(--cocoso-colors-theme-800)',
+    fontSize: 'clamp(2.2rem, 7vw, 3.6rem)',
+    fontWeight: 700,
+    letterSpacing: '-0.01em',
+    lineHeight: 1.02,
+    textWrap: 'balance',
+  },
+  [`& ${RichText}`]: { color: 'var(--cocoso-mylla)', fontSize: '1.08rem' },
 });
 
 interface OrganizerHeroProps {
   name: string;
   src?: string | null;
   seed?: string;
+  // The back link and share button, at the top of the band
+  topBar?: React.ReactNode;
   chips?: React.ReactNode;
   meta?: React.ReactNode;
   // Sanitized and rendered as the body text.
@@ -117,31 +148,41 @@ export default function OrganizerHero({
   name,
   src,
   seed,
+  topBar,
   chips,
   meta,
   html,
   children,
 }: OrganizerHeroProps) {
-  const washUrl = src ? getImageUrl(src, 'small') || src : null;
+  const glowUrl = src ? getImageUrl(src, 'small') || src : null;
   return (
-    <Card>
-      <Wash aria-hidden>
-        {washUrl && <i style={{ backgroundImage: `url("${washUrl}")` }} />}
-      </Wash>
-      <Side>
-        <Portrait>{pictureOf({ src, alt: name, seed })}</Portrait>
-      </Side>
-      <About>
-        <Title>{name}</Title>
-        {chips && <Chips>{chips}</Chips>}
-        {meta && <Meta>{meta}</Meta>}
-        {html && (
-          <RichText className="text-content">
-            {HTMLReactParser(DOMPurify.sanitize(html))}
-          </RichText>
-        )}
-        {children}
-      </About>
-    </Card>
+    <Band>
+      <Ground aria-hidden />
+      <Inner>
+        {topBar}
+        <Hero>
+          <Side>
+            {glowUrl && (
+              <Glow
+                aria-hidden
+                style={{ backgroundImage: `url("${glowUrl}")` }}
+              />
+            )}
+            <Portrait>{pictureOf({ src, alt: name, seed })}</Portrait>
+          </Side>
+          <About>
+            <Title>{name}</Title>
+            {chips && <Chips>{chips}</Chips>}
+            {meta && <Meta>{meta}</Meta>}
+            {html && (
+              <RichText className="text-content">
+                {HTMLReactParser(DOMPurify.sanitize(html))}
+              </RichText>
+            )}
+            {children}
+          </About>
+        </Hero>
+      </Inner>
+    </Band>
   );
 }
