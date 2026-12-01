@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [5.16.1](https://github.com/maskinrepubliken/cocoso/compare/v5.16.0...v5.16.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **people:** let the picture's glow flow past the hero band ([c31f05b](https://github.com/maskinrepubliken/cocoso/commit/c31f05bf6d46cae7bf92413f31d77712a54bc616))
+* **people:** read a colour from muted profile pictures too ([16fc683](https://github.com/maskinrepubliken/cocoso/commit/16fc68307c1cb6ef5ed8c06e3d91333b1ee2a382))
+
 ## [5.16.0](https://github.com/maskinrepubliken/cocoso/compare/v5.15.0...v5.16.0) (2026-12-01)
 
 
