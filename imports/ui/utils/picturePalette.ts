@@ -112,8 +112,9 @@ interface Bucket {
   saturation: number;
 }
 
-// The picture's hues, weighted by how lively each pixel is: greys, near
-// black and near white say nothing about the picture's colour.
+// The picture's hues, weighted by how coloured each pixel is. A muted
+// picture still has a hue (a grey-purple map is purple, just quietly so);
+// only near-grey, near-black and near-white pixels say nothing about it.
 function huesOf(data: Uint8ClampedArray) {
   const buckets: Bucket[] = Array.from({ length: BINS }, () => ({
     weight: 0,
@@ -126,10 +127,10 @@ function huesOf(data: Uint8ClampedArray) {
       continue;
     }
     const [h, s, l] = rgbToHsl(data[i], data[i + 1], data[i + 2]);
-    if (s < 0.18 || l < 0.12 || l > 0.9) {
+    if (s < 0.04 || l < 0.08 || l > 0.94) {
       continue;
     }
-    const weight = s * (1 - Math.abs(l - 0.5) * 1.4);
+    const weight = s * (1 - Math.abs(l - 0.5) * 1.2);
     const bucket = buckets[Math.floor(h / (360 / BINS)) % BINS];
     const rad = (h * Math.PI) / 180;
     bucket.weight += weight;
@@ -140,18 +141,17 @@ function huesOf(data: Uint8ClampedArray) {
   return buckets;
 }
 
-// A bucket together with its two neighbours, so a hue on the edge between
-// two buckets is not split in half.
+// A bucket's hue and how much of the picture is near it: the bucket's own
+// pixels give the hue, and a quarter of its neighbours' count towards its
+// weight, so a hue on the edge between two buckets is not split in half,
+// yet a neighbour (the red of a few candles) does not pull the hue over.
 function hueAround(buckets: Bucket[], index: number) {
-  const around = [-1, 0, 1].map((o) => buckets[(index + o + BINS) % BINS]);
-  const weight = around.reduce((sum, b) => sum + b.weight, 0);
-  const sin = around.reduce((sum, b) => sum + b.sin, 0);
-  const cos = around.reduce((sum, b) => sum + b.cos, 0);
-  const saturation = around.reduce((sum, b) => sum + b.saturation, 0);
+  const own = buckets[index];
+  const near = [-1, 1].map((o) => buckets[(index + o + BINS) % BINS]);
   return {
-    weight,
-    hue: ((Math.atan2(sin, cos) * 180) / Math.PI + 360) % 360,
-    saturation: weight ? (saturation / weight) * 100 : 0,
+    weight: own.weight + near.reduce((sum, b) => sum + b.weight / 4, 0),
+    hue: ((Math.atan2(own.sin, own.cos) * 180) / Math.PI + 360) % 360,
+    saturation: own.weight ? (own.saturation / own.weight) * 100 : 0,
   };
 }
 
@@ -162,7 +162,8 @@ export function themeFromHues(
   accentHue: number,
   accentSaturation: number
 ): PictureTheme {
-  const s = clamp(saturation, 22, 68);
+  // A muted picture still gives a colour one can see
+  const s = clamp(saturation, 28, 68);
   const theme: PictureTheme = {};
   LIGHT_STEPS.forEach(([step, l]) => {
     theme[`--picture-${step}`] = hsl(hue, s, l);
@@ -180,7 +181,7 @@ export function themeFromHues(
   // The rest of the page: the floor under everything, its glows, the
   // lines, and the text, a dark and a soft one leaning towards the hue.
   // The soft text has to read on the floor as well as on paper.
-  const golv = { s: s * 0.5, l: 91 };
+  const golv = { s: s * 0.6, l: 90 };
   theme['--picture-golv'] = hsl(hue, golv.s, golv.l);
   theme['--picture-glod-a'] = hsl(hue, s, 80);
   theme['--picture-glod-b'] = hsl(accentHue, as * 0.6, 86);
@@ -207,9 +208,9 @@ export function themeFromInk(ink: string): PictureTheme {
 export function themeFromPixels(data: Uint8ClampedArray): PictureTheme | null {
   const buckets = huesOf(data);
   const total = buckets.reduce((sum, b) => sum + b.weight, 0);
-  // Fewer than about one lively pixel in twenty: a grey picture keeps the
-  // site's own colours
-  if (total < (data.length / 4) * 0.02) {
+  // Barely coloured on the whole: a grey picture keeps the site's own
+  // colours
+  if (total < (data.length / 4) * 0.012) {
     return null;
   }
   const scored = buckets.map((_, i) => ({ i, ...hueAround(buckets, i) }));
