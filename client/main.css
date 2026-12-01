@@ -5696,12 +5696,7 @@ body {
 
 /* === Place landing === */
 
-/* One rhythm down the page: intro, then each section 56px apart. */
-.landing-intro {
-  margin-bottom: 40px;
-  text-align: center;
-}
-
+/* One rhythm down the page: each section 56px apart. */
 .landing-section {
   margin-bottom: 56px;
 }
@@ -5753,16 +5748,7 @@ body {
   outline-offset: 2px;
 }
 
-.landing-empty {
-  color: var(--cocoso-mylla-soft);
-  margin: 0;
-}
-
 @media (max-width: 959px) {
-  .landing-intro {
-    margin-bottom: 32px;
-  }
-
   .landing-section {
     margin-bottom: 44px;
   }
@@ -5774,15 +5760,6 @@ body {
   .landing-title {
     font-size: 1.3rem;
   }
-}
-
-/* === Place landing hero === */
-
-.location-hero-stamp {
-  background: rgba(255, 253, 247, 0.92);
-  box-shadow: inset 0 0 0 2.5px var(--stamp-ink),
-    inset 0 0 0 7px rgba(255, 253, 247, 0.92),
-    inset 0 0 0 8.5px var(--stamp-ink), var(--cocoso-skugga-kort);
 }
 
 .text-content blockquote {
