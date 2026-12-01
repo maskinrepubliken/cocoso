@@ -1,10 +1,4 @@
-import {
-  Outlet,
-  useLocation,
-  useParams,
-  useRevalidator,
-  useSearchParams,
-} from 'react-router';
+import { Outlet, useLocation, useParams, useRevalidator } from 'react-router';
 import React, { useEffect, useState } from 'react';
 import HTMLReactParser from 'html-react-parser';
 import DOMPurify from 'isomorphic-dompurify';
@@ -32,11 +26,8 @@ import ResourceHybrid, {
   type ResourceHybridProps,
 } from './ResourceHybrid';
 
-import PictureColors from './PictureColors';
-import OrganizerHero, {
-  ORGANIZER_HERO_LAYOUTS,
-  type OrganizerHeroLayout,
-} from './OrganizerHero';
+import usePictureColors from './PictureColors';
+import OrganizerHero from './OrganizerHero';
 import {
   Actions,
   Chip,
@@ -268,8 +259,9 @@ export interface UserHybridProps {
   siteDoc: Site;
 }
 
-// An organizer's page, in the colours of their picture: a card with it, who they are and how to
-// reach them, then the events they organize.
+// An organizer's page, all of it in the colours of their picture: a card
+// with the picture, who they are and how to reach them, then the events
+// they organize.
 export default function UserHybrid({
   events,
   places,
@@ -286,12 +278,8 @@ export default function UserHybrid({
   const currentUser = useAtomValue(currentUserAtom);
   const role = useAtomValue(roleAtom);
   const revalidator = useRevalidator();
-  // ?hero=halo or centered: try the other layouts of the card
-  const [searchParams] = useSearchParams();
-  const heroParam = searchParams.get('hero') as OrganizerHeroLayout;
-  const heroLayout = ORGANIZER_HERO_LAYOUTS.includes(heroParam)
-    ? heroParam
-    : 'cover';
+  // The whole page in the colours of their picture
+  usePictureColors(user?.avatar?.src);
 
   // The server renders the page for an anonymous visitor, without the
   // archived events; fetch again once we know this is the person or an admin.
@@ -357,86 +345,78 @@ export default function UserHybrid({
     ['groups', 'works'].includes(section)
   );
 
-  // The whole page in the colours of their picture
   return (
-    <PictureColors src={user.avatar?.src}>
-      <OrganizerPage>
-        <EntryMeta
-          description={plainText(user.bio)}
-          image={user.avatar?.src}
-          path={`/@${user.username}`}
-          title={name}
-          type="profile"
-          profile={{
-            username: user.username,
-            firstName: user.firstName,
-            lastName: user.lastName,
-          }}
-        />
+    <OrganizerPage>
+      <EntryMeta
+        description={plainText(user.bio)}
+        image={user.avatar?.src}
+        path={`/@${user.username}`}
+        title={name}
+        type="profile"
+        profile={{
+          username: user.username,
+          firstName: user.firstName,
+          lastName: user.lastName,
+        }}
+      />
 
-        <EntryTopBar
-          backLink={
-            people?.isVisible
-              ? { label: people.label, value: sitePath('people') }
-              : undefined
-          }
-        />
+      <EntryTopBar
+        backLink={
+          people?.isVisible
+            ? { label: people.label, value: sitePath('people') }
+            : undefined
+        }
+      />
 
-        <OrganizerHero
-          chips={
-            isOrganizer ? <Chip accent>{tc('people.organizer')}</Chip> : null
-          }
-          html={user.bio}
-          layout={heroLayout}
-          meta={
-            upcomingCount > 0 ? (
-              <span>{tc('people.upcoming', { count: upcomingCount })}</span>
-            ) : null
-          }
-          name={name}
-          seed={user._id || user.username}
-          src={user.avatar?.src}
-        >
-          <ContactLinks contact={user.publicContact} />
-        </OrganizerHero>
+      <OrganizerHero
+        chips={
+          isOrganizer ? <Chip accent>{tc('people.organizer')}</Chip> : null
+        }
+        html={user.bio}
+        meta={
+          upcomingCount > 0 ? (
+            <span>{tc('people.upcoming', { count: upcomingCount })}</span>
+          ) : null
+        }
+        name={name}
+        seed={user._id || user.username}
+        src={user.avatar?.src}
+      >
+        <ContactLinks contact={user.publicContact} />
+      </OrganizerHero>
 
-        {showsSubPage ? (
-          <Center mb="12">
-            <Box css={{ maxWidth: '600px' }} w="100%">
-              <Outlet />
-            </Box>
-          </Center>
-        ) : (
-          <>
-            <OrganizerEvents events={events} name={name} />
-            {/* Last, the place they are at: its own page's cards */}
-            {places?.main && (
-              <ResourceHybrid
-                embedded
-                resource={places.main}
-                siteDoc={siteDoc}
-              />
-            )}
-            {places?.others?.length ? (
-              <EntryColumn>
-                {/* The places they look after or are booked through */}
-                <SectionHead>
-                  <h2>{tc('people.places')}</h2>
-                </SectionHead>
-                <PartCards>
-                  {places.others.map((place) => (
-                    <PlaceCard
-                      key={place._id}
-                      place={place}
-                      to={sitePath('resources', place._id)}
-                    />
-                  ))}
-                </PartCards>
-              </EntryColumn>
-            ) : null}
-          </>
-        )}
-      </OrganizerPage>
-    </PictureColors>
+      {showsSubPage ? (
+        <Center mb="12">
+          <Box css={{ maxWidth: '600px' }} w="100%">
+            <Outlet />
+          </Box>
+        </Center>
+      ) : (
+        <>
+          <OrganizerEvents events={events} name={name} />
+          {/* Last, the place they are at: its own page's cards */}
+          {places?.main && (
+            <ResourceHybrid embedded resource={places.main} siteDoc={siteDoc} />
+          )}
+          {places?.others?.length ? (
+            <EntryColumn>
+              {/* The places they look after or are booked through */}
+              <SectionHead>
+                <h2>{tc('people.places')}</h2>
+              </SectionHead>
+              <PartCards>
+                {places.others.map((place) => (
+                  <PlaceCard
+                    key={place._id}
+                    place={place}
+                    to={sitePath('resources', place._id)}
+                  />
+                ))}
+              </PartCards>
+            </EntryColumn>
+          ) : null}
+        </>
+      )}
+    </OrganizerPage>
   );
 }

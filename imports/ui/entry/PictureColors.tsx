@@ -1,64 +1,35 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { styled } from '/stitches.config';
 import {
   pictureTheme,
   type PictureTheme,
 } from '/imports/ui/utils/picturePalette';
 
-// A part of a page in the colours of a picture. The outer element holds the
-// picture's colours in typed properties (--picture-*, registered in
-// main.css), starting from the site's own; the inner one hands them on as
-// the theme the page's parts already use. Once the picture is read the
-// typed properties change and fade, and with them every button, chip and
-// band below. Two elements, as one property cannot refer to the other on
-// the same element without a cycle.
+// The whole page in the colours of a picture, while the page is shown. The
+// picture's colours go on <html> as typed properties (--picture-*), and the
+// class there makes <body> take them as the site's own colours; main.css
+// has both and the fade. Leaving the page fades back to the site's colours
+// before the class is let go. Going from one organizer to the next fades
+// straight from the one picture's colours to the other's.
 
-const STEPS = [
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-];
-const ACCENTS: [string, string][] = [
-  ['accent', '--cocoso-tegel'],
-  ['accent-600', '--cocoso-tegel-600'],
-  ['accent-100', '--cocoso-tegel-100'],
-];
+const ACTIVE = 'picture-colors';
+const FADE_MS = 1200;
 
-const FADE = '1.1s cubic-bezier(0.33, 0, 0.2, 1)';
+let letGo: number | undefined;
 
-const outer: Record<string, string> = {};
-const inner: Record<string, string> = {};
-STEPS.forEach((step) => {
-  outer[`--picture-${step}`] = `var(--cocoso-colors-theme-${step})`;
-  inner[`--cocoso-colors-theme-${step}`] = `var(--picture-${step})`;
-});
-ACCENTS.forEach(([name, site]) => {
-  outer[`--picture-${name}`] = `var(${site})`;
-  inner[site] = `var(--picture-${name})`;
-});
+const clear = (root: HTMLElement) => {
+  Array.from(root.style)
+    .filter((name) => name.startsWith('--picture-'))
+    .forEach((name) => root.style.removeProperty(name));
+};
 
-const Holder = styled('div', {
-  ...outer,
-  transition: [...STEPS, ...ACCENTS.map(([name]) => name)]
-    .map((name) => `--picture-${name} ${FADE}`)
-    .join(', '),
-  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
-});
-
-const Wearer = styled('div', inner);
-
-/** The colours of a picture, once read; null until then or without one. */
-export function usePictureTheme(src?: string | null): PictureTheme | null {
-  // Kept with the picture it was read from, so a changed picture does not
-  // show the previous one's colours while it is read
+/**
+ * The colours of a picture, once read: undefined while it is read, null
+ * without a picture or when it has no colours to give.
+ */
+export function usePictureTheme(
+  src?: string | null
+): PictureTheme | null | undefined {
   const [read, setRead] = useState<{
     src: string;
     theme: PictureTheme | null;
@@ -77,20 +48,37 @@ export function usePictureTheme(src?: string | null): PictureTheme | null {
       current = false;
     };
   }, [src]);
-  return read && read.src === src ? read.theme : null;
+  if (!src) {
+    return null;
+  }
+  return read && read.src === src ? read.theme : undefined;
 }
 
-export default function PictureColors({
-  src,
-  children,
-}: {
-  src?: string | null;
-  children: React.ReactNode;
-}) {
+export default function usePictureColors(src?: string | null) {
   const theme = usePictureTheme(src);
-  return (
-    <Holder style={theme || undefined}>
-      <Wearer>{children}</Wearer>
-    </Holder>
-  );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    window.clearTimeout(letGo);
+    root.classList.add(ACTIVE);
+    return () => {
+      clear(root);
+      letGo = window.setTimeout(() => root.classList.remove(ACTIVE), FADE_MS);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Keep the colours on screen while the next picture is read
+    if (theme === undefined) {
+      return;
+    }
+    const root = document.documentElement;
+    if (theme) {
+      Object.entries(theme).forEach(([name, value]) =>
+        root.style.setProperty(name, value)
+      );
+    } else {
+      clear(root);
+    }
+  }, [theme]);
 }

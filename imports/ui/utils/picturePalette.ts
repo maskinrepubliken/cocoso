@@ -177,6 +177,22 @@ export function themeFromHues(
   theme['--picture-accent'] = hsl(accentHue, as, accent);
   theme['--picture-accent-600'] = hsl(accentHue, as, accent - 8);
   theme['--picture-accent-100'] = hsl(accentHue, as, 91);
+  // The rest of the page: the floor under everything, its glows, the
+  // lines, and the text, a dark and a soft one leaning towards the hue.
+  // The soft text has to read on the floor as well as on paper.
+  const golv = { s: s * 0.5, l: 91 };
+  theme['--picture-golv'] = hsl(hue, golv.s, golv.l);
+  theme['--picture-glod-a'] = hsl(hue, s, 80);
+  theme['--picture-glod-b'] = hsl(accentHue, as * 0.6, 86);
+  theme['--picture-tavla'] = hsl(hue, s * 0.6, 84);
+  theme['--picture-linje'] = hsl(hue, s * 0.45, 82);
+  const ms = Math.min(s, 28);
+  theme['--picture-mylla'] = hsl(hue, ms, 15);
+  theme['--picture-mylla-soft'] = hsl(
+    hue,
+    ms * 0.6,
+    legible(hue, ms * 0.6, 40, hslToRgb(hue, golv.s, golv.l))
+  );
   return theme;
 }
 

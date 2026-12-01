@@ -9104,8 +9104,12 @@ button.commerce-item,
   background: var(--cocoso-colors-theme-50);
 }
 
-/* A page wearing the colours of its picture (PictureColors.tsx). Typed, so
-   the browser can fade from the site's colours to the picture's. */
+/* A page in the colours of a picture: an organizer's page (PictureColors.tsx,
+   picturePalette.ts). The picture's colours are typed properties on <html>,
+   so the browser can fade them; they start as the site's own, and while the
+   class is on, <body> takes them as the site's colours, so the menu, the
+   floor, the text and every card follow. Two elements, as one property
+   cannot refer to the other on the same element without a cycle. */
 @property --picture-50 {
   syntax: '<color>';
   inherits: true;
@@ -9170,4 +9174,127 @@ button.commerce-item,
   syntax: '<color>';
   inherits: true;
   initial-value: transparent;
+}
+@property --picture-mylla {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-mylla-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-linje {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-golv {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-glod-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-glod-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --picture-tavla {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+html {
+  --picture-50: var(--cocoso-colors-theme-50);
+  --picture-100: var(--cocoso-colors-theme-100);
+  --picture-200: var(--cocoso-colors-theme-200);
+  --picture-300: var(--cocoso-colors-theme-300);
+  --picture-400: var(--cocoso-colors-theme-400);
+  --picture-500: var(--cocoso-colors-theme-500);
+  --picture-600: var(--cocoso-colors-theme-600);
+  --picture-700: var(--cocoso-colors-theme-700);
+  --picture-800: var(--cocoso-colors-theme-800);
+  --picture-900: var(--cocoso-colors-theme-900);
+  --picture-accent: var(--cocoso-tegel);
+  --picture-accent-600: var(--cocoso-tegel-600);
+  --picture-accent-100: var(--cocoso-tegel-100);
+  --picture-mylla: var(--cocoso-mylla);
+  --picture-mylla-soft: var(--cocoso-mylla-soft);
+  --picture-linje: var(--cocoso-linje);
+  --picture-golv: var(--cocoso-season-golv);
+  --picture-glod-a: var(--cocoso-season-glod-a);
+  --picture-glod-b: var(--cocoso-season-glod-b);
+  --picture-tavla: var(--cocoso-season-tavla);
+}
+
+html.picture-colors {
+  background-color: var(--picture-golv);
+  background-image: repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--picture-700) 7%, transparent) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--picture-700) 7%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+  transition:
+    --picture-50 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-100 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-200 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-300 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-400 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-500 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-600 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-700 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-800 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-900 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-accent 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-accent-600 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-accent-100 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-mylla 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-mylla-soft 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-linje 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-golv 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-glod-a 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-glod-b 1.1s cubic-bezier(0.33, 0, 0.2, 1),
+    --picture-tavla 1.1s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+html.picture-colors body {
+  --cocoso-colors-theme-50: var(--picture-50);
+  --cocoso-colors-theme-100: var(--picture-100);
+  --cocoso-colors-theme-200: var(--picture-200);
+  --cocoso-colors-theme-300: var(--picture-300);
+  --cocoso-colors-theme-400: var(--picture-400);
+  --cocoso-colors-theme-500: var(--picture-500);
+  --cocoso-colors-theme-600: var(--picture-600);
+  --cocoso-colors-theme-700: var(--picture-700);
+  --cocoso-colors-theme-800: var(--picture-800);
+  --cocoso-colors-theme-900: var(--picture-900);
+  --cocoso-tegel: var(--picture-accent);
+  --cocoso-tegel-600: var(--picture-accent-600);
+  --cocoso-tegel-100: var(--picture-accent-100);
+  --cocoso-season-accent: var(--picture-accent);
+  --cocoso-mylla: var(--picture-mylla);
+  --cocoso-mylla-soft: var(--picture-mylla-soft);
+  --cocoso-linje: var(--picture-linje);
+  --cocoso-season-golv: var(--picture-golv);
+  --cocoso-season-glod-a: var(--picture-glod-a);
+  --cocoso-season-glod-b: var(--picture-glod-b);
+  --cocoso-season-tavla: var(--picture-tavla);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.picture-colors {
+    transition: none;
+  }
 }
