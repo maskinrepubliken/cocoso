@@ -332,7 +332,6 @@ people:
   upcomingShort_other: '{{ count }} upcoming'
   email: Send an email
   website: Website
-  noEvents: '{{ username }} has no events yet.'
   noUpcoming: No upcoming events.
   noPast: No past events.
   noArchived: No archived events.

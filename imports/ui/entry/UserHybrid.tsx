@@ -136,11 +136,11 @@ type EventsView = 'past' | 'upcoming' | 'archived';
 
 interface OrganizerEventsProps {
   events?: Events;
-  name?: string;
 }
 
 // Everything they organize, upcoming first, shown like the events listing.
-function OrganizerEvents({ events, name }: OrganizerEventsProps) {
+// Nothing at all when they have no events, not even a note saying so.
+function OrganizerEvents({ events }: OrganizerEventsProps) {
   const [tc] = useTranslation('common');
   const locations = useAtomValue(locationsAtom);
   const upcoming = events?.upcoming || [];
@@ -152,13 +152,7 @@ function OrganizerEvents({ events, name }: OrganizerEventsProps) {
   const openEntry = useOpenEntry('activities');
 
   if (upcoming.length === 0 && past.length === 0 && archived.length === 0) {
-    return (
-      <EntryColumn>
-        <p className="empty-note">
-          {tc('people.noEvents', { username: name })}
-        </p>
-      </EntryColumn>
-    );
+    return null;
   }
 
   const locationNameOf = (item: any) =>
@@ -398,7 +392,7 @@ export default function UserHybrid({
           </Center>
         ) : (
           <>
-            <OrganizerEvents events={events} name={name} />
+            <OrganizerEvents events={events} />
             {/* Last, the place they are at: its own page's cards */}
             {places?.main && (
               <ResourceHybrid

@@ -329,7 +329,6 @@ people:
   upcomingShort_other: '{{ count }} kommande'
   email: Skicka e-post
   website: Webbplats
-  noEvents: '{{ username }} har inga evenemang ännu.'
   noUpcoming: Inga kommande evenemang.
   noPast: Inga tidigare evenemang.
   noArchived: Inga arkiverade evenemang.
