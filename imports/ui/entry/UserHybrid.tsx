@@ -28,6 +28,7 @@ import ResourceHybrid, {
 
 import usePictureColors from './PictureColors';
 import OrganizerHero from './OrganizerHero';
+import { BandFollower } from './HeroBand';
 import {
   Actions,
   Chip,
@@ -383,44 +384,46 @@ export default function UserHybrid({
         <ContactLinks contact={user.publicContact} />
       </OrganizerHero>
 
-      <OrganizerPage>
-        {showsSubPage ? (
-          <Center mb="12">
-            <Box css={{ maxWidth: '600px' }} w="100%">
-              <Outlet />
-            </Box>
-          </Center>
-        ) : (
-          <>
-            <OrganizerEvents events={events} />
-            {/* Last, the place they are at: its own page's cards */}
-            {places?.main && (
-              <ResourceHybrid
-                embedded
-                resource={places.main}
-                siteDoc={siteDoc}
-              />
-            )}
-            {places?.others?.length ? (
-              <EntryColumn>
-                {/* The places they look after or are booked through */}
-                <SectionHead>
-                  <h2>{tc('people.places')}</h2>
-                </SectionHead>
-                <PartCards>
-                  {places.others.map((place) => (
-                    <PlaceCard
-                      key={place._id}
-                      place={place}
-                      to={sitePath('resources', place._id)}
-                    />
-                  ))}
-                </PartCards>
-              </EntryColumn>
-            ) : null}
-          </>
-        )}
-      </OrganizerPage>
+      <BandFollower>
+        <OrganizerPage>
+          {showsSubPage ? (
+            <Center mb="12">
+              <Box css={{ maxWidth: '600px' }} w="100%">
+                <Outlet />
+              </Box>
+            </Center>
+          ) : (
+            <>
+              <OrganizerEvents events={events} />
+              {/* Last, the place they are at: its own page's cards */}
+              {places?.main && (
+                <ResourceHybrid
+                  embedded
+                  resource={places.main}
+                  siteDoc={siteDoc}
+                />
+              )}
+              {places?.others?.length ? (
+                <EntryColumn>
+                  {/* The places they look after or are booked through */}
+                  <SectionHead>
+                    <h2>{tc('people.places')}</h2>
+                  </SectionHead>
+                  <PartCards>
+                    {places.others.map((place) => (
+                      <PlaceCard
+                        key={place._id}
+                        place={place}
+                        to={sitePath('resources', place._id)}
+                      />
+                    ))}
+                  </PartCards>
+                </EntryColumn>
+              ) : null}
+            </>
+          )}
+        </OrganizerPage>
+      </BandFollower>
     </>
   );
 }

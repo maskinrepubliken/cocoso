@@ -12,6 +12,7 @@ import BookableChip from '/imports/ui/generic/BookableChip';
 import { locationsAtom } from '/imports/state';
 import { worldForLocation } from '/imports/ui/utils/locationPalette';
 import LocationHero from '/imports/ui/entry/LocationHero';
+import { BandFollower } from '/imports/ui/entry/HeroBand';
 import { ShareButton } from '/imports/ui/entry/EntryHero';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
 import { isMenuItemShown } from '/imports/api/_utils/features';
@@ -98,79 +99,84 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
         world={world}
       />
 
-      {composablePage?.isPublished && (
-        <Box className="landing-section">
-          <ComposablePageHybrid
-            siteDoc={siteDoc}
-            withMeta={false}
-            composablePage={{
-              ...composablePage,
-              settings: { ...composablePage.settings, hideTitle: true },
-            }}
-          />
-        </Box>
-      )}
+      <BandFollower>
+        {composablePage?.isPublished && (
+          <Box className="landing-section">
+            <ComposablePageHybrid
+              siteDoc={siteDoc}
+              withMeta={false}
+              composablePage={{
+                ...composablePage,
+                settings: { ...composablePage.settings, hideTitle: true },
+              }}
+            />
+          </Box>
+        )}
 
-      {showsActivities && (
-        <Section
-          title={tc('locations.landing.activities')}
-          seeAllTo={listingOf('activities')}
-          seeAllLabel={tc('locations.landing.seeAll')}
-        >
-          <div className="card-grid card-grid-wide">
-            {activities.map((activity: any, index: number) => (
-              <Link
-                key={activity._id}
-                to={sitePath('activities', activity._id)}
-              >
-                <SexyThumb activity={activity} index={index} />
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+        {showsActivities && (
+          <Section
+            title={tc('locations.landing.activities')}
+            seeAllTo={listingOf('activities')}
+            seeAllLabel={tc('locations.landing.seeAll')}
+          >
+            <div className="card-grid card-grid-wide">
+              {activities.map((activity: any, index: number) => (
+                <Link
+                  key={activity._id}
+                  to={sitePath('activities', activity._id)}
+                >
+                  <SexyThumb activity={activity} index={index} />
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
 
-      {showsResources && (
-        <Section
-          title={tc('locations.landing.resources')}
-          seeAllTo={listingOf('resources')}
-          seeAllLabel={tc('locations.landing.seeAll')}
-        >
-          <div className="card-grid">
-            {resources.map((resource: any, index: number) => (
-              <Link key={resource._id} to={sitePath('resources', resource._id)}>
-                <NewGridThumb
-                  badge={<BookableChip place={resource} />}
-                  fixedImageHeight
-                  imageUrl={
-                    getImageUrl(resource.images?.[0], 'small') || undefined
-                  }
-                  index={index}
-                  placeholderSeed={resource._id}
-                  title={resource.label}
-                  world={world}
-                />
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+        {showsResources && (
+          <Section
+            title={tc('locations.landing.resources')}
+            seeAllTo={listingOf('resources')}
+            seeAllLabel={tc('locations.landing.seeAll')}
+          >
+            <div className="card-grid">
+              {resources.map((resource: any, index: number) => (
+                <Link
+                  key={resource._id}
+                  to={sitePath('resources', resource._id)}
+                >
+                  <NewGridThumb
+                    badge={<BookableChip place={resource} />}
+                    fixedImageHeight
+                    imageUrl={
+                      getImageUrl(resource.images?.[0], 'small') || undefined
+                    }
+                    index={index}
+                    placeholderSeed={resource._id}
+                    title={resource.label}
+                    world={world}
+                  />
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
 
-      {showsGroups && (
-        <Section
-          title={tc('locations.landing.groups')}
-          seeAllTo={listingOf('groups')}
-          seeAllLabel={tc('locations.landing.seeAll')}
-        >
-          <div className="card-grid">
-            {groups.map((group: any, index: number) => (
-              <Link key={group._id} to={sitePath('groups', group._id)}>
-                <GroupCard group={group} index={index} />
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+        {showsGroups && (
+          <Section
+            title={tc('locations.landing.groups')}
+            seeAllTo={listingOf('groups')}
+            seeAllLabel={tc('locations.landing.seeAll')}
+          >
+            <div className="card-grid">
+              {groups.map((group: any, index: number) => (
+                <Link key={group._id} to={sitePath('groups', group._id)}>
+                  <GroupCard group={group} index={index} />
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
+      </BandFollower>
 
       <ShareMeta
         title={location.name}

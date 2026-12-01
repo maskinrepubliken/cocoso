@@ -38,6 +38,8 @@ const Name = styled(Title, {
   },
 });
 
+const NARROW = '@media (max-width: 759px)';
+
 const Hero = styled('header', {
   display: 'grid',
   gap: '2.5rem',
@@ -163,7 +165,15 @@ export default function LocationHero({
             {glowUrl && (
               <Glow
                 aria-hidden
-                css={{ height: '135%', width: '135%' }}
+                css={{
+                  height: '135%',
+                  width: '135%',
+                  [NARROW]: {
+                    height: '190%',
+                    transform: 'translate(-50%, -30%)',
+                    width: '150%',
+                  },
+                }}
                 style={{ backgroundImage: `url("${glowUrl}")` }}
               />
             )}

@@ -8,21 +8,22 @@ import { RichText, Title, WIDE } from './EntryHero';
 // start page's hero: as wide as the screen, starting under the floating
 // menu, the floor with its two glows and woven grid, fading into the page
 // at the bottom. OrganizerHero and LocationHero put their picture and text
-// on it.
+// on it. A picture's glow is not cut off where the band ends: it flows on
+// under the page below, which sits over it (BandFollower).
 
 // As the start page's hero: under the floating menu
 const HOME = '@media (min-width: 960px)';
+const NARROW = '@media (max-width: 759px)';
 
-// Fading into the page at the bottom, a glow on the band too
+// The ground fades into the page at the bottom
 const FADE =
   'linear-gradient(180deg, #000 calc(100% - 72px), transparent 100%)';
 
+// Clipped at the sides only, so a glow can flow on below the band
 const Band = styled('div', {
   isolation: 'isolate',
-  maskImage: FADE,
-  WebkitMaskImage: FADE,
   marginTop: '-104px',
-  overflow: 'hidden',
+  overflowX: 'clip',
   paddingTop: '112px',
   position: 'relative',
   [HOME]: { marginTop: '-56px', paddingTop: '64px' },
@@ -38,8 +39,16 @@ const Ground = styled('div', {
     'repeating-linear-gradient(90deg, color-mix(in srgb, var(--cocoso-colors-theme-700) 7%, transparent) 0 1px, transparent 1px 7px)',
   ].join(', '),
   inset: 0,
+  maskImage: FADE,
   position: 'absolute',
+  WebkitMaskImage: FADE,
   zIndex: -2,
+});
+
+// What comes after the band: over a glow that flows on below it
+export const BandFollower = styled('div', {
+  position: 'relative',
+  zIndex: 1,
 });
 
 const Inner = styled('div', {
@@ -52,7 +61,8 @@ const Inner = styled('div', {
 
 // A picture blurred into a soft glow of its own colours behind what is
 // shown sharp on the band; the parent places it. No mask: a mask would cut
-// the blur off at the box's edge.
+// the blur off at the box's edge. On a narrow screen, where the text is
+// under the picture, it reaches down under the title.
 export const Glow = styled('i', {
   backgroundPosition: 'center',
   backgroundSize: 'cover',
@@ -66,6 +76,11 @@ export const Glow = styled('i', {
   transform: 'translate(-50%, -50%)',
   width: '210%',
   zIndex: -1,
+  [NARROW]: {
+    height: '320%',
+    transform: 'translate(-50%, -28%)',
+    width: '260%',
+  },
 });
 
 // The name and what follows it, straight on the band
