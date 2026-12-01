@@ -10,11 +10,11 @@ import {
   LightboxTrigger,
 } from '/imports/ui/generic/Lightbox';
 import PlaceholderImage from '/imports/ui/generic/PlaceholderImage';
-import Stamp from '/imports/ui/generic/Stamp';
 import {
   worldShapeColors,
   type LocationWorld,
 } from '/imports/ui/utils/locationPalette';
+import { themeFromInk } from '/imports/ui/utils/picturePalette';
 
 import { RichText, Title, WIDE } from './EntryHero';
 import HeroBand, { BandCard, BandText, Glow } from './HeroBand';
@@ -22,10 +22,21 @@ import HeroBand, { BandCard, BandText, Glow } from './HeroBand';
 // The top of a place's page, on the same band as an organizer's
 // (HeroBand), with a character of its own: the place as a postcard. Its
 // pictures (its own, or else those of its venues) sit in a paper frame,
-// tilted a little, with "Greetings from …" on the paper and the place's
-// stamp struck over the corner like a postmark. The pictures open in the
-// lightbox. Beside it, as on the start page, "Welcome to" over the name,
-// and the description on a paper card.
+// tilted a little, with "Greetings from …" on the paper, and open in the
+// lightbox. The band's glows are in the place's colour world; nothing else
+// on the page is recoloured. Beside the postcard the name, large, and the
+// description on a paper card.
+
+// The name as large as the start page's title; doubled up to win over
+// the band's own size for titles
+const Name = styled(Title, {
+  '&&': {
+    fontSize: 'clamp(2.75rem, 12vw, 4rem)',
+    letterSpacing: '-0.02em',
+    lineHeight: 0.98,
+    [WIDE]: { fontSize: 'clamp(3.2rem, 6.5vw, 5.75rem)' },
+  },
+});
 
 const Hero = styled('header', {
   display: 'grid',
@@ -37,16 +48,6 @@ const Hero = styled('header', {
     gridTemplateColumns: 'minmax(0, 1fr) minmax(300px, 440px)',
     marginTop: '2rem',
   },
-});
-
-// As .home-hero-eyebrow
-const Eyebrow = styled('span', {
-  color: 'var(--cocoso-season-accent)',
-  fontFamily: 'var(--cocoso-font-ui)',
-  fontSize: '13px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
 });
 
 // Over the text on a narrow screen, beside it on a wide one. The glow is
@@ -115,40 +116,6 @@ const Greeting = styled('figcaption', {
   padding: '0.7rem 0.4rem 0.85rem',
 });
 
-// The stamp struck over the top corner, as a postmark
-const Postmark = styled('div', {
-  position: 'absolute',
-  right: '-14px',
-  top: '-30px',
-  transform: 'rotate(-12deg)',
-  '& .stamp': {
-    boxShadow:
-      'inset 0 0 0 2.5px var(--stamp-ink), inset 0 0 0 7px var(--cocoso-papper), inset 0 0 0 8.5px var(--stamp-ink), 0 10px 24px -12px rgba(40, 30, 20, 0.55)',
-  },
-  [WIDE]: { right: '-34px', top: '-40px' },
-});
-
-// Ways on to the sections below, on the card
-const Onward = styled('nav', {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '0.5rem',
-  '& a': {
-    border: '1.5px solid var(--cocoso-colors-theme-800)',
-    borderRadius: '999px',
-    color: 'var(--cocoso-colors-theme-800)',
-    fontSize: '0.92rem',
-    fontWeight: 600,
-    padding: '0.4rem 0.95rem',
-    textDecoration: 'none',
-    transition: 'background-color 0.15s ease, color 0.15s ease',
-  },
-  '& a:hover': {
-    backgroundColor: 'var(--cocoso-colors-theme-800)',
-    color: 'white',
-  },
-});
-
 export interface LocationHeroProps {
   name: string;
   seed: string;
@@ -157,8 +124,6 @@ export interface LocationHeroProps {
   pictures: string[];
   // Sanitized and rendered as the body text.
   html?: string;
-  // Links to the sections on the page: label and #anchor
-  onward?: { label: string; href: string }[];
   topBar?: React.ReactNode;
 }
 
@@ -168,36 +133,28 @@ export default function LocationHero({
   world,
   pictures,
   html,
-  onward,
   topBar,
 }: LocationHeroProps) {
   const [tc] = useTranslation('common');
   const shown = pictures.slice(0, 3);
   const glowUrl = shown[0] ? getImageUrl(shown[0], 'small') : null;
+  // The band's two glows in the place's colours
+  const colours = world ? themeFromInk(world.ink) : null;
+  const wash = colours
+    ? { a: colours['--picture-glod-a'], b: colours['--picture-glod-b'] }
+    : undefined;
 
   return (
     <LightboxProvider alt={name} images={pictures}>
-      <HeroBand topBar={topBar}>
+      <HeroBand topBar={topBar} wash={wash}>
         <Hero>
           <BandText>
-            <Eyebrow>{tc('home.hero.welcome')}</Eyebrow>
-            <Title>{name}</Title>
-            {(html || onward?.length) && (
+            <Name>{name}</Name>
+            {html && (
               <BandCard>
-                {html && (
-                  <RichText className="text-content">
-                    {HTMLReactParser(DOMPurify.sanitize(html))}
-                  </RichText>
-                )}
-                {onward?.length ? (
-                  <Onward>
-                    {onward.map((link) => (
-                      <a key={link.href} href={link.href}>
-                        {link.label}
-                      </a>
-                    ))}
-                  </Onward>
-                ) : null}
+                <RichText className="text-content">
+                  {HTMLReactParser(DOMPurify.sanitize(html))}
+                </RichText>
               </BandCard>
             )}
           </BandText>
@@ -231,9 +188,6 @@ export default function LocationHero({
                   {tc('locations.landing.greetings', { name })}
                 </Greeting>
               </Paper>
-              <Postmark>
-                <Stamp name={name} size="lg" world={world} />
-              </Postmark>
             </Postcard>
           </Slot>
         </Hero>

@@ -100,15 +100,28 @@ export const BandCard = styled('div', {
 
 export default function HeroBand({
   topBar,
+  wash,
   children,
 }: {
   // The back link and share button, at the top of the band
   topBar?: React.ReactNode;
+  // The two glows in colours of their own, on the band only
+  wash?: { a: string; b: string };
   children: React.ReactNode;
 }) {
   return (
     <Band>
-      <Ground aria-hidden />
+      <Ground
+        aria-hidden
+        style={
+          wash
+            ? ({
+                '--cocoso-season-glod-a': wash.a,
+                '--cocoso-season-glod-b': wash.b,
+              } as React.CSSProperties)
+            : undefined
+        }
+      />
       <Inner>
         {topBar}
         {children}

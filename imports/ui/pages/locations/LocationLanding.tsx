@@ -1,5 +1,5 @@
 import { useAtomValue } from 'jotai';
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -11,9 +11,7 @@ import GroupCard from '/imports/ui/listing/GroupCard';
 import BookableChip from '/imports/ui/generic/BookableChip';
 import { locationsAtom } from '/imports/state';
 import { worldForLocation } from '/imports/ui/utils/locationPalette';
-import { themeFromInk } from '/imports/ui/utils/picturePalette';
 import LocationHero from '/imports/ui/entry/LocationHero';
-import { usePageColors } from '/imports/ui/entry/PictureColors';
 import { ShareButton } from '/imports/ui/entry/EntryHero';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
 import { isMenuItemShown } from '/imports/api/_utils/features';
@@ -25,23 +23,20 @@ import ShareMeta, { shareText } from '/imports/ui/layout/ShareMeta';
 import { placeStructuredData } from '/imports/ui/utils/structuredData';
 
 // A section of the place page: its name (headings have no icons), and the
-// way to the full listing kept on the same line at every width. The hero's
-// links lead to it by its id.
+// way to the full listing kept on the same line at every width.
 function Section({
-  id,
   title,
   seeAllTo,
   seeAllLabel,
   children,
 }: {
-  id: string;
   title: string;
   seeAllTo: string;
   seeAllLabel: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="page-wrap landing-section" id={id}>
+    <section className="page-wrap landing-section">
       <div className="landing-head">
         <h2 className="landing-title">{title}</h2>
         <Link className="landing-more" to={seeAllTo}>
@@ -59,12 +54,6 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
   const [tc] = useTranslation('common');
   const locations = useAtomValue(locationsAtom);
   const world = worldForLocation(locations, location?._id);
-  // The whole page in the place's colour world, over the season's floor
-  const theme = useMemo(
-    () => (world ? themeFromInk(world.ink) : null),
-    [world]
-  );
-  usePageColors(theme);
 
   if (!location) {
     return <NotFoundPage />;
@@ -93,24 +82,12 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
   const showsActivities = isVisible('activities') && activities?.length > 0;
   const showsResources = isVisible('resources') && resources?.length > 0;
   const showsGroups = isVisible('groups') && groups?.length > 0;
-  const onward = [
-    showsActivities && {
-      label: tc('locations.landing.activities'),
-      href: '#pa-gang',
-    },
-    showsResources && {
-      label: tc('locations.landing.resources'),
-      href: '#platser',
-    },
-    showsGroups && { label: tc('locations.landing.groups'), href: '#grupper' },
-  ].filter(Boolean) as { label: string; href: string }[];
 
   return (
     <Box>
       <LocationHero
         html={location.description}
         name={location.name}
-        onward={onward}
         pictures={pictures}
         seed={location._id}
         topBar={
@@ -136,7 +113,6 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
 
       {showsActivities && (
         <Section
-          id="pa-gang"
           title={tc('locations.landing.activities')}
           seeAllTo={listingOf('activities')}
           seeAllLabel={tc('locations.landing.seeAll')}
@@ -156,7 +132,6 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
 
       {showsResources && (
         <Section
-          id="platser"
           title={tc('locations.landing.resources')}
           seeAllTo={listingOf('resources')}
           seeAllLabel={tc('locations.landing.seeAll')}
@@ -172,7 +147,6 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
                   }
                   index={index}
                   placeholderSeed={resource._id}
-                  placeName={location.name}
                   title={resource.label}
                   world={world}
                 />
@@ -184,7 +158,6 @@ export default function LocationLanding({ siteDoc }: { siteDoc: any }) {
 
       {showsGroups && (
         <Section
-          id="grupper"
           title={tc('locations.landing.groups')}
           seeAllTo={listingOf('groups')}
           seeAllLabel={tc('locations.landing.seeAll')}
