@@ -16,6 +16,7 @@ import PlaceholderImage from '/imports/ui/generic/PlaceholderImage';
 import { LightboxTrigger } from '/imports/ui/generic/Lightbox';
 import ShareMeta, { type ShareMetaProps } from '/imports/ui/layout/ShareMeta';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
+import { track } from '/imports/ui/utils/stats';
 
 import BackLink, { BackLinkData } from './BackLink';
 
@@ -347,6 +348,7 @@ const Gallery = styled('div', {
 export function ShareButton() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
+    track('share');
     await navigator.clipboard.writeText(window.location.href);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

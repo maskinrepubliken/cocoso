@@ -84,7 +84,8 @@ pages:
               - "**Followed events, push notifications and newsletter:** your choices and, for push notifications, an address at your browser's push service. Basis: consent. Removed when you turn them off or delete the account."
               - "**Feedback:** sent as an email to the administrators and not stored in the service. Basis: legitimate interest."
               - "**Server logs and backups:** IP address and time in logs, and nightly copies of the service kept for up to eight weeks. Basis: legitimate interest in operation and security."
-          - "We use no data for statistics, advertising or tracking and do not sell it."
+              - "**Visitor statistics:** we count how many times each page is opened and by how many visitors a day, and presses on share, add to calendar and links away from the site. To tell visitors apart during one day, your IP address and your browser's name are turned into a code with a key that is thrown away after two days; the code is deleted then too, and the address itself is never saved. No cookies are used, nothing follows you from day to day or to other sites, and only the totals are kept. Basis: legitimate interest in knowing what is of use."
+          - "We use no data for advertising or for following individual visitors, and do not sell it."
       - title: Who receives the data
         body:
           - "The data is stored within the EU. Maskinrepubliken operates the service as a data processor for Uddebo Makerspace. Beyond that we use a server supplier, an email service, your browser's push service if you have turned notifications on, and the map services OpenFreeMap and jsDelivr (which see your IP address when a map is shown) and Nominatim (to which addresses of places are sent)."

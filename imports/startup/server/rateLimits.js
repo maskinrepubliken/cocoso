@@ -57,6 +57,12 @@ const RULES = [
     limit: 120,
     intervalMs: 60 * 1000,
   },
+  // Visitor statistics: one call per page opened or link pressed.
+  {
+    methods: ['trackPage'],
+    limit: 60,
+    intervalMs: 60 * 1000,
+  },
   // Login attempts (Meteor's built-in `login` method).
   {
     methods: ['login'],

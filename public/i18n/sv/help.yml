@@ -84,7 +84,8 @@ pages:
               - "**Följda evenemang, pushnotiser och nyhetsbrev:** dina val och, för pushnotiser, en adress hos din webbläsares pushtjänst. Stöd: samtycke. Tas bort när du stänger av dem eller raderar kontot."
               - "**Feedback:** skickas som mejl till administratörerna och sparas inte i tjänsten. Stöd: berättigat intresse."
               - "**Serverloggar och säkerhetskopior:** IP-adress och tidpunkt i loggar, och nattliga kopior av tjänsten som sparas i upp till åtta veckor. Stöd: berättigat intresse av drift och säkerhet."
-          - "Vi använder inga uppgifter för statistik, reklam eller spårning och säljer dem inte."
+              - "**Besöksstatistik:** vi räknar hur många gånger varje sida öppnas och av hur många besökare per dag, och tryck på dela, lägg till i kalendern och länkar ut från sajten. För att skilja besökare åt under ett dygn görs din IP-adress och din webbläsares namn om till en kod med en nyckel som kastas efter två dygn; då raderas också koden, och själva adressen sparas aldrig. Inga kakor används, inget följer dig från dag till dag eller till andra sajter, och bara summorna sparas. Stöd: berättigat intresse av att veta vad som är till nytta."
+          - "Vi använder inga uppgifter för reklam eller för att följa enskilda besökare, och säljer dem inte."
       - title: Vilka som tar del av uppgifterna
         body:
           - "Uppgifterna lagras inom EU. Maskinrepubliken sköter driften som personuppgiftsbiträde åt Uddebo Makerspace. Därutöver används en serverleverantör, en e-posttjänst, din webbläsares pushtjänst om du har slagit på notiser, och karttjänsterna OpenFreeMap och jsDelivr (som ser din IP-adress när en karta visas) samt Nominatim (dit adresser till platser skickas)."

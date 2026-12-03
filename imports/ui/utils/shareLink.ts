@@ -3,6 +3,8 @@
 // 'shared' | 'copied' | 'failed' and never throws, so a button can show
 // "Länken är kopierad" only when it is true. (navigator.clipboard is
 // missing on plain http, which is how the dev server is reached.)
+import { track } from './stats';
+
 export type ShareOutcome = 'shared' | 'copied' | 'failed';
 
 export async function shareLink(
@@ -12,6 +14,7 @@ export async function shareLink(
   if (typeof navigator === 'undefined') {
     return 'failed';
   }
+  track('share');
   const nav = navigator as Navigator & {
     share?: (data: { url: string; title?: string }) => Promise<void>;
     canShare?: (data: { url: string; title?: string }) => boolean;

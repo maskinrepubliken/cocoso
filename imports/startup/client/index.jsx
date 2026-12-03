@@ -10,6 +10,7 @@ import appRoutes from '/imports/appRoutes';
 import i18n, { getChosenLang, setDayjsLocale } from '/imports/startup/i18n';
 import { resolveSeason } from '/imports/api/_utils/season';
 import { applyFeatures } from '/imports/api/_utils/features';
+import { watchPages } from '/imports/ui/utils/stats';
 
 // Meteor's `autoupdate` package tracks whether the server has a newer client
 // bundle than the one this tab is running (e.g. after a deploy). Lazily
@@ -97,6 +98,7 @@ onPageLoad(async () => {
   applyFeatures(site.features);
   const router = createBrowserRouter(appRoutes(props));
   reloadOnNextIdleAfterUpdate(router);
+  watchPages(router);
 
   hydrateRoot(container, <RouterProvider router={router} />);
 });

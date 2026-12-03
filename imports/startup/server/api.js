@@ -72,3 +72,7 @@ import '../../api/search/search.methods';
 
 // Push notifications, event updates and the mailing list's opt-outs
 import '../../api/notifications/notification.methods';
+
+// Visitor statistics: pages opened and links pressed, counted without cookies
+import '../../api/stats/stat';
+import '../../api/stats/stat.methods';
