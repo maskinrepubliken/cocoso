@@ -485,6 +485,61 @@ messages:
     helper: Please select an image that is assigned the size you want it to appear with, and make sure it's less than 400 kb
     imageTooLarge: Image is too large. Please select an image less than 400kb
 
+stats:
+  title: Statistics
+  description: How many visit the site, and which pages and events they open
+  intro: Pages opened by visitors. You, the other admins and an event's own organizers are not counted.
+  period: Period
+  periods:
+    '7': 7 days
+    '30': 30 days
+    '90': 90 days
+    '365': One year
+  error: The statistics could not be fetched.
+  empty: Nothing counted in this period yet.
+  views: Page views
+  visitors: Visits
+  eventViews: Views of events
+  columns:
+    views: Views
+    visitors: Visitors
+    share: Share
+  daily:
+    title: Page views per day
+    titleWeekly: Page views per week
+  events:
+    title: Most viewed events
+    event: Event
+    signedUp: Signed up
+    followers: Followers
+    share: Shared
+    calendar: To calendar
+    link: Link clicks
+    note: Views, visitors and presses are for the chosen period. Signed up and followers are the event's totals today.
+  sections:
+    title: Sections
+    section: Section
+    names:
+      home: Start page
+      activities: Events
+      calendar: Calendar
+      resources: Places
+      businesses: Eat, shop, stay
+      people: Organizers
+      groups: Associations
+      works: Requests
+      cp: Composed pages
+      locations: Villages
+      search: Search
+      info: Information pages
+      about: About the service
+      guide: Guide
+      newsletters: Newsletters
+  pages:
+    title: Most viewed pages
+    page: Page
+  how: Counted without cookies. A visitor is one browser on one day, so someone who comes back the next day is counted again, and visits is each day's visitors added up. Counting began when this page was added.
+
 reports:
   title: Reports
   description: Review member reports and moderation requests
@@ -530,6 +585,8 @@ overview:
     signedUp: '{{count}} signed up'
     signedUpOf: '{{count}} of {{capacity}} signed up'
     full: 'Full'
+    views_one: '{{count}} view in 30 days'
+    views_other: '{{count}} views in 30 days'
     noRegistration: 'No sign-up'
     today: 'Today'
     more: 'and {{count}} more – see the calendar'

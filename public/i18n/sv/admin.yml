@@ -485,6 +485,61 @@ messages:
     helper: Välj en bild som har tilldelats den storlek du vill att den ska visas med och se till att den är mindre än 400 kb
     imageTooLarge: Bilden är för stor. Välj en bild som är mindre än 400 kb.
 
+stats:
+  title: Statistik
+  description: Hur många som besöker sajten, och vilka sidor och evenemang de öppnar
+  intro: Sidor som besökare har öppnat. Du, de andra administratörerna och ett evenemangs egna arrangörer räknas inte.
+  period: Period
+  periods:
+    '7': 7 dagar
+    '30': 30 dagar
+    '90': 90 dagar
+    '365': Ett år
+  error: Det gick inte att hämta statistiken.
+  empty: Inget har räknats under den här perioden än.
+  views: Sidvisningar
+  visitors: Besök
+  eventViews: Visningar av evenemang
+  columns:
+    views: Visningar
+    visitors: Besökare
+    share: Andel
+  daily:
+    title: Sidvisningar per dag
+    titleWeekly: Sidvisningar per vecka
+  events:
+    title: Mest visade evenemang
+    event: Evenemang
+    signedUp: Anmälda
+    followers: Följare
+    share: Delat
+    calendar: Till kalender
+    link: Länkklick
+    note: Visningar, besökare och tryck gäller den valda perioden. Anmälda och följare är evenemangets summor i dag.
+  sections:
+    title: Avdelningar
+    section: Avdelning
+    names:
+      home: Startsidan
+      activities: Evenemang
+      calendar: Kalender
+      resources: Platser
+      businesses: Äta, handla, bo
+      people: Arrangörer
+      groups: Föreningar
+      works: Förfrågningar
+      cp: Sammansatta sidor
+      locations: Orter
+      search: Sök
+      info: Informationssidor
+      about: Om tjänsten
+      guide: Guide
+      newsletters: Nyhetsbrev
+  pages:
+    title: Mest visade sidor
+    page: Sida
+  how: Räknas utan kakor. En besökare är en webbläsare under en dag, så den som kommer tillbaka dagen efter räknas igen, och besök är varje dags besökare ihoplagda. Räkningen började när den här sidan lades till.
+
 reports:
   title: Rapporter
   description: Granska användarrapporter och modereringsärenden
@@ -530,6 +585,8 @@ overview:
     signedUp: '{{count}} anmälda'
     signedUpOf: '{{count}} av {{capacity}} anmälda'
     full: 'Fullt'
+    views_one: '{{count}} visning på 30 dagar'
+    views_other: '{{count}} visningar på 30 dagar'
     noRegistration: 'Ingen anmälan'
     today: 'Idag'
     more: 'och {{count}} till – se kalendern'

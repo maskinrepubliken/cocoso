@@ -507,6 +507,14 @@ event:
     updated: "Din anmälan är ändrad."
     removed: "Du är avanmäld."
   tools:
+    stats:
+      intro: "Intresset för evenemanget hittills. Bara du och administratörerna ser det här, och ni räknas inte själva. Staplarna är de senaste 30 dagarna."
+      views: "Visningar"
+      visitors: "Besökare"
+      followers: "Följare"
+      share: "Delat"
+      calendar: "Sparat i kalender"
+      link: "Länkklick"
     intro: "Bara du och administratörerna ser den här listan med e-postadresser."
     edit: "Redigera evenemanget"
     remove: "Ta bort evenemanget"
@@ -1001,3 +1009,10 @@ unsubscribe:
   invalid: "Länken fungerar inte. Den kan ha blivit avklippt i mejlet – prova att kopiera hela adressen."
   settings: "Allt du får från oss väljer du under Notiser i din profil."
   home: "Till startsidan"
+
+stats:
+  day: "{{date}}"
+  weekOf: "Veckan från {{date}}"
+  viewsBy: "{{views}} visningar av {{visitors}} besökare"
+  peak_one: "Som mest {{count}} visning på en stapel. Peka på en stapel för att läsa av den."
+  peak_other: "Som mest {{count}} visningar på en stapel. Peka på en stapel för att läsa av den."

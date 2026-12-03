@@ -34,6 +34,8 @@ interface Occasion {
   capacity?: number;
   isRegistrationOpen: boolean;
   people: number;
+  // Times the event's page was opened in the last 30 days
+  views?: number;
 }
 
 interface Registration {
@@ -433,6 +435,10 @@ function Upcoming({ overview, dateLocale }: ListProps) {
                   <Text css={{ display: 'block' }} fontSize="sm">
                     {occasion.startTime}–{occasion.endTime}
                     {occasion.place && ` · ${occasion.place}`}
+                    {Boolean(occasion.views) &&
+                      ` · ${t('overview.upcoming.views', {
+                        count: occasion.views,
+                      })}`}
                   </Text>
                 </Box>
                 <SignUps occasion={occasion} />

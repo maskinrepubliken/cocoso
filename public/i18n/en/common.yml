@@ -511,6 +511,14 @@ event:
     removed: "Your sign-up is cancelled."
   tools:
     intro: "Only you and the admins see this list with email addresses."
+    stats:
+      intro: "The interest in the event so far. Only you and the admins see this; you are not counted yourselves. The bars are the last 30 days."
+      views: "Views"
+      visitors: "Visitors"
+      followers: "Followers"
+      share: "Shared"
+      calendar: "Saved to calendar"
+      link: "Link clicks"
     edit: "Edit event"
     remove: "Delete event"
     people: "People"
@@ -1004,3 +1012,10 @@ unsubscribe:
   invalid: "This link doesn't work. It may have been cut short in the email – try copying the whole address."
   settings: "You choose everything you get from us under Notifications in your profile."
   home: "To the start page"
+
+stats:
+  day: "{{date}}"
+  weekOf: "Week from {{date}}"
+  viewsBy: "{{views}} views by {{visitors}} visitors"
+  peak_one: "At most {{count}} view on one bar. Point at a bar to read it."
+  peak_other: "At most {{count}} views on one bar. Point at a bar to read it."

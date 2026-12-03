@@ -123,6 +123,11 @@ const getAdminRoutes = (menuItems) => [
     description: <Trans i18nKey="admin:newsletter.description" />,
   },
   {
+    label: <Trans i18nKey="admin:stats.title" />,
+    value: '/admin/statistics',
+    description: <Trans i18nKey="admin:stats.description" />,
+  },
+  {
     label: <Trans i18nKey="admin:reports.title" />,
     value: '/admin/reports',
     description: <Trans i18nKey="admin:reports.description" />,

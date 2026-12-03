@@ -146,6 +146,7 @@ const WorksAdmin = loadable(() =>
   import('./ui/pages/admin/listing/WorksAdmin')
 );
 const Reports = loadable(() => import('/imports/ui/pages/admin/Reports'));
+const AdminStats = loadable(() => import('/imports/ui/pages/admin/AdminStats'));
 
 const MyProfileRedirect = loadable(() =>
   import('/imports/ui/pages/profile/MyProfileRedirect')
@@ -427,6 +428,10 @@ const getAdminRoutes = (props) => [
   {
     path: 'email-newsletter',
     element: createRouteElement(EmailNewsletter, props),
+  },
+  {
+    path: 'statistics',
+    element: createRouteElement(AdminStats, props),
   },
   {
     path: 'reports',

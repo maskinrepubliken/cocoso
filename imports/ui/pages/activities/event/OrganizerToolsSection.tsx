@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRevalidator, useSearchParams } from 'react-router';
 import { CSVLink } from 'react-csv';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import DeleteEntryHandler from '/imports/ui/entry/DeleteEntryHandler';
 import { roleAtom } from '/imports/state';
 import { call } from '/imports/api/_utils/shared';
 import { message } from '/imports/ui/generic/message';
+import DayBars, { type DayCount } from '/imports/ui/generic/DayBars';
 
 import Section, { Muted } from './Section';
 import SendUpdate from './SendUpdate';
@@ -30,6 +31,86 @@ const Table = styled('table', {
 });
 
 const Scroll = styled('div', { overflowX: 'auto' });
+
+const Figures = styled('dl', {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '0.75rem 1.5rem',
+  margin: '0 0 1rem',
+  '& div': { display: 'flex', flexDirection: 'column-reverse' },
+  '& dt': { color: 'var(--cocoso-mylla-soft)', fontSize: '0.8rem' },
+  '& dd': {
+    fontSize: '1.25rem',
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 700,
+    margin: 0,
+  },
+});
+
+const Interest = styled('div', {
+  borderTop: '1px solid var(--cocoso-linje)',
+  marginTop: '1.25rem',
+  paddingTop: '1rem',
+});
+
+interface ActivityStats {
+  days: number;
+  daily: DayCount[];
+  views: number;
+  visitors: number;
+  share: number;
+  calendar: number;
+  link: number;
+  followers: number;
+  signedUp: number;
+}
+
+// How much interest the event has drawn: how often its page was opened and
+// what visitors did there. Counted by the site itself, without cookies.
+function InterestStats({ activityId }: { activityId: string }) {
+  const [tc] = useTranslation('common');
+  const [stats, setStats] = useState<ActivityStats | null>(null);
+
+  useEffect(() => {
+    let isCurrent = true;
+    call('getActivityStats', activityId)
+      .then((result) => isCurrent && setStats(result as ActivityStats))
+      .catch(() => undefined);
+    return () => {
+      isCurrent = false;
+    };
+  }, [activityId]);
+
+  if (!stats) {
+    return null;
+  }
+
+  const figures: [string, number][] = [
+    ['views', stats.views],
+    ['visitors', stats.visitors],
+    ['followers', stats.followers],
+    ['share', stats.share],
+    ['calendar', stats.calendar],
+    ['link', stats.link],
+  ];
+
+  return (
+    <Interest>
+      <Muted css={{ marginBottom: '0.75rem' }}>
+        {tc('event.tools.stats.intro')}
+      </Muted>
+      <Figures>
+        {figures.map(([key, value]) => (
+          <div key={key}>
+            <dt>{tc(`event.tools.stats.${key}`)}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </Figures>
+      {stats.views > 0 && <DayBars rows={stats.daily} />}
+    </Interest>
+  );
+}
 
 const Buttons = styled('div', {
   display: 'flex',
@@ -279,6 +360,8 @@ export default function OrganizerToolsSection({
       {activity.isPublicActivity &&
         !activity.isArchived &&
         !activity.cancelledAt && <SendUpdate activityId={activity._id} />}
+
+      <InterestStats activityId={activity._id} />
 
       <Modal
         confirmButtonProps={{ isLoading: busy, isDisabled: busy }}

@@ -26,6 +26,7 @@ import { warmShareImage } from '../share/shareImage.server';
 import { formatAddress } from '../_utils/address';
 import { withCoordinates } from '../_utils/geocode';
 import { cleanKinds } from '../_utils/kinds';
+import { viewsOfActivities } from '../stats/stat.methods';
 import { EVENT_KIND_KEYS } from '../../ui/pages/activities/eventKinds';
 import {
   compareDatesForSortActivities,
@@ -377,6 +378,15 @@ Meteor.methods({
     );
     recentRegistrations.sort((a, b) => b.registerDate - a.registerDate);
 
+    // How often each event shown was opened in the last 30 days
+    const shown = upcoming.slice(0, 15);
+    const views = await viewsOfActivities([
+      ...new Set(shown.map((occasion) => occasion.activityId)),
+    ]);
+    shown.forEach((occasion) => {
+      occasion.views = views[occasion.activityId] || 0;
+    });
+
     let newMembers = [];
     if (userIsAdmin) {
       const memberships = await Memberships.find(
@@ -482,7 +492,7 @@ Meteor.methods({
 
     return {
       activityCount: activities.length,
-      upcoming: upcoming.slice(0, 15),
+      upcoming: shown,
       upcomingCount: upcoming.length,
       recentRegistrations: recentRegistrations.slice(0, 10),
       recentRegistrationCount: recentRegistrations.length,

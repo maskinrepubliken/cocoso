@@ -261,6 +261,29 @@ the user (newsletter off, event updates by email and push on, by default).
   link (`/unsubscribe/<token>`, which asks for a click) and RFC 8058
   `List-Unsubscribe` one-click headers (`POST /unsubscribe-now/<token>`).
 
+## Visitor statistics
+
+The site counts its own visits (`imports/api/stats`); there is no outside
+analytics service and no cookie. When the router has opened a page the
+browser calls `trackPage` (`imports/ui/utils/stats.ts`, started at boot),
+and again for a press on share, "add to calendar" or a link away from the
+site. The server keeps one `pageStats` document per day and page, plus one
+for the whole site (`path: '*'`), holding only numbers. An address counts
+as its first two parts, and an event opened from the calendar as the event.
+Admins, an event's own organizers, bots that name themselves and addresses
+outside the listed sections are not counted.
+
+Visitors are told apart within a day by a hash of the day's salt, the IP
+address and the user agent (`statVisitors`, `statSalts`). Both collections
+have a TTL index of two days, so a hash cannot be made again or traced to
+an address afterwards, and "visitors" over a longer period is each day's
+visitors added up. The privacy policy in `help.yml` describes this; change
+it together with the code.
+
+Admins read the numbers at `/admin/statistics` (`getSiteStats`); an
+event's organizers see their event's in its tools section
+(`getActivityStats`) and a view count in the overview's upcoming list.
+
 ## Internationalisation
 
 i18next loads YAML from `public/i18n/<lang>/<ns>.yml` over HTTP with
