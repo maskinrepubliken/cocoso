@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.17.0](https://github.com/maskinrepubliken/cocoso/compare/v5.16.1...v5.17.0) (2026-12-05)
+
+
+### Features
+
+* **stats:** count page views and visitors without cookies ([e45a765](https://github.com/maskinrepubliken/cocoso/commit/e45a765db7e23175713afd17937b55c760aac98f))
+* **stats:** show visitor statistics to admins and organizers ([96fbb9c](https://github.com/maskinrepubliken/cocoso/commit/96fbb9c6d011338bb1e6e3faaa8cb962a4e30e1d))
+
 ### [5.16.1](https://github.com/maskinrepubliken/cocoso/compare/v5.16.0...v5.16.1) (2026-12-01)
 
 
