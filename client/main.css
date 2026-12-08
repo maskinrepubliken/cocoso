@@ -7661,7 +7661,8 @@ body {
   height: 0.82em;
   margin-top: 0.1em;
   border-radius: 999px;
-  background: var(--cocoso-colors-theme-700);
+  /* the same soft green as "kalendern" in the title */
+  background: color-mix(in oklab, var(--cocoso-colors-theme-500) 62%, #8c8571);
 }
 
 .home-hero-mark .threed-icon {
