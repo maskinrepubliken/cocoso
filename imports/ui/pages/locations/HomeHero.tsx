@@ -105,13 +105,13 @@ export default function HomeHero({ siteDoc }: HomeHeroProps) {
         <div className="home-hero-text">
           <span className="home-hero-eyebrow">{tc('home.hero.welcome')}</span>
           <h1 className="home-hero-title">
-            {/* The crane from the header, drawn large beside the name */}
-            <span className="home-hero-mark" aria-hidden="true">
-              <ThreeDIcon name="trana-hals" size={128} loading="eager" />
-            </span>
             <span>
               {first}
               {rest && <span className="home-hero-title-rest">{rest}</span>}
+            </span>
+            {/* The crane from the header, drawn large after the name */}
+            <span className="home-hero-mark" aria-hidden="true">
+              <ThreeDIcon name="trana-hals" size={128} loading="eager" />
             </span>
           </h1>
           {tagline}
