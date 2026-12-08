@@ -7643,6 +7643,39 @@ body {
   text-wrap: nowrap;
 }
 
+/* The header's crane mark beside the title, scaled with it: the bust on
+   a dark green disc, the head stepping up over the disc's edge (the
+   header's 32px mark, in em). The title shrinks a little so the mark and
+   the name still fit on one line. */
+.home-hero.is-text .home-hero-title {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  font-size: min(92px, 11cqi);
+}
+
+.home-hero-mark {
+  position: relative;
+  flex: none;
+  width: 0.82em;
+  height: 0.82em;
+  margin-top: 0.1em;
+  border-radius: 999px;
+  background: var(--cocoso-colors-theme-700);
+}
+
+.home-hero-mark .threed-icon {
+  position: absolute;
+  top: -0.18em;
+  left: 50%;
+  translate: calc(-50% + 0.13em) 0;
+  width: 0.79em;
+  height: 1.18em;
+  clip-path: circle(0.77em at 0.27em 0.23em);
+  object-fit: contain;
+  filter: drop-shadow(0 0.05em 0.08em rgba(30, 50, 25, 0.28));
+}
+
 .home-hero-title-rest {
   /* the theme's green, toned down towards the hero's warm grey */
   color: color-mix(in oklab, var(--cocoso-colors-theme-500) 62%, #8c8571);
