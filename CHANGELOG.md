@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.18.0](https://github.com/maskinrepubliken/cocoso/compare/v5.17.0...v5.18.0) (2026-12-14)
+
+
+### Features
+
+* **home:** show the header's crane beside the start page title ([9d59aa8](https://github.com/maskinrepubliken/cocoso/commit/9d59aa81df1053fa6e0492b06340b2f5f2977dbb))
+* **stats:** show where visits come from and where they begin ([305de7f](https://github.com/maskinrepubliken/cocoso/commit/305de7ff8ddaddc9c310a2424f6f3da32123b268))
+
 ## [5.17.0](https://github.com/maskinrepubliken/cocoso/compare/v5.16.1...v5.17.0) (2026-12-05)
 
 
