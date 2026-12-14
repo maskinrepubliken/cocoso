@@ -8,6 +8,10 @@ import { Mongo } from 'meteor/mongo';
  *
  * - `pageStats`: one document per day and page, plus one for the whole
  *   site (`path: '*'`). Only numbers; kept for good.
+ * - `sourceStats`: one document per day, source and page a visit began
+ *   on. A source is the site a visitor followed a link from (its name
+ *   only, never the address of the page there), the link's `utm_source`,
+ *   or 'direct'. Only numbers; kept for good.
  * - `statVisitors`: tells a returning visitor from a new one within a day.
  *   The id is a hash of the day's salt, the IP address and the browser's
  *   name, so neither can be read back from it. Gone after two days.
@@ -35,6 +39,20 @@ export interface PageStatDoc {
 
 export const PageStats = new Mongo.Collection<PageStatDoc>('pageStats');
 
+export interface SourceStatDoc {
+  _id: string;
+  day: string;
+  // 'facebook.com', 'nyhetsbrev', 'direct'
+  source: string;
+  // The page the visit began on
+  path: string;
+  section: string;
+  entryId?: string;
+  visits?: number;
+}
+
+export const SourceStats = new Mongo.Collection<SourceStatDoc>('sourceStats');
+
 export const StatVisitors = new Mongo.Collection<{
   _id: string;
   createdAt: Date;
@@ -52,6 +70,8 @@ if (Meteor.isServer) {
   Meteor.startup(async () => {
     await PageStats.rawCollection().createIndex({ day: 1 });
     await PageStats.rawCollection().createIndex({ entryId: 1, day: 1 });
+    await SourceStats.rawCollection().createIndex({ day: 1 });
+    await SourceStats.rawCollection().createIndex({ entryId: 1 });
     await StatVisitors.rawCollection().createIndex(
       { createdAt: 1 },
       { expireAfterSeconds: TWO_DAYS }

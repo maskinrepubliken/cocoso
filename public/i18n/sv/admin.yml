@@ -503,6 +503,7 @@ stats:
   columns:
     views: Visningar
     visitors: Besökare
+    visits: Besök
     share: Andel
   daily:
     title: Sidvisningar per dag
@@ -535,6 +536,13 @@ stats:
       about: Om tjänsten
       guide: Guide
       newsletters: Nyhetsbrev
+  sources:
+    title: Varifrån besökarna kommer
+    source: Källa
+    direct: Direkt eller okänt
+    note: Sajten som besökaren följde en länk från, räknat en gång per besök. "Direkt eller okänt" är en inskriven adress, ett bokmärke eller en app som inte talar om var länken fanns, vilket många appar i telefonen inte gör. En länk märkt med ?utm_source=namn räknas under det namnet, var den än delas.
+  landings:
+    title: Sidor som besöken börjar på
   pages:
     title: Mest visade sidor
     page: Sida

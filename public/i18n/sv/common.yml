@@ -515,6 +515,8 @@ event:
       share: "Delat"
       calendar: "Sparat i kalender"
       link: "Länkklick"
+      sources: "Besök som började här kom från:"
+      direct: "direkt eller okänt"
     intro: "Bara du och administratörerna ser den här listan med e-postadresser."
     edit: "Redigera evenemanget"
     remove: "Ta bort evenemanget"

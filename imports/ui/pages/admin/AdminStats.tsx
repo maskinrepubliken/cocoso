@@ -34,6 +34,8 @@ interface SiteStats extends Counts {
   sections: (Counts & { section: string })[];
   pages: (Counts & { path: string; section: string; title?: string })[];
   events: EventRow[];
+  sources: { source: string; visits: number }[];
+  landings: { path: string; title?: string; visits: number }[];
 }
 
 const PERIODS = ['7', '30', '90', '365'] as const;
@@ -259,6 +261,83 @@ export default function AdminStats() {
                   ))}
                 </tbody>
               </Table>
+            )}
+          </Section>
+
+          <Section title={t('stats.sources.title')}>
+            {stats.sources.length === 0 ? (
+              <Text>{t('stats.empty')}</Text>
+            ) : (
+              <>
+                <Table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('stats.sources.source')}</th>
+                      <th scope="col">{t('stats.columns.visits')}</th>
+                      <th scope="col">{t('stats.columns.share')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.sources.map((row) => (
+                      <tr key={row.source}>
+                        <td>
+                          {row.source === 'direct'
+                            ? t('stats.sources.direct')
+                            : row.source}
+                        </td>
+                        <td>{number(row.visits)}</td>
+                        <td>
+                          {percent(
+                            row.visits,
+                            stats.sources.reduce(
+                              (sum, each) => sum + each.visits,
+                              0
+                            )
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+                <Text
+                  css={{ display: 'block', marginTop: '0.75rem' }}
+                  fontSize="sm"
+                >
+                  {t('stats.sources.note')}
+                </Text>
+              </>
+            )}
+          </Section>
+
+          <Section title={t('stats.landings.title')}>
+            {stats.landings.length === 0 ? (
+              <Text>{t('stats.empty')}</Text>
+            ) : (
+              <Scroll>
+                <Table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('stats.pages.page')}</th>
+                      <th scope="col">{t('stats.columns.visits')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.landings.map((page) => (
+                      <tr key={page.path}>
+                        <td>
+                          <Link to={page.path}>
+                            {page.title ||
+                              (page.path === '/'
+                                ? t('stats.sections.names.home')
+                                : readable(page.path))}
+                          </Link>
+                        </td>
+                        <td>{number(page.visits)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+              </Scroll>
             )}
           </Section>
 

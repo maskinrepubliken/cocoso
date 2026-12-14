@@ -519,6 +519,8 @@ event:
       share: "Shared"
       calendar: "Saved to calendar"
       link: "Link clicks"
+      sources: "Visits that began here came from:"
+      direct: "direct or unknown"
     edit: "Edit event"
     remove: "Delete event"
     people: "People"

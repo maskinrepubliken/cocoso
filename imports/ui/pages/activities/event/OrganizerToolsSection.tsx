@@ -63,6 +63,7 @@ interface ActivityStats {
   link: number;
   followers: number;
   signedUp: number;
+  sources: { source: string; visits: number }[];
 }
 
 // How much interest the event has drawn: how often its page was opened and
@@ -108,6 +109,19 @@ function InterestStats({ activityId }: { activityId: string }) {
         ))}
       </Figures>
       {stats.views > 0 && <DayBars rows={stats.daily} />}
+      {stats.sources?.length > 0 && (
+        <Muted css={{ marginTop: '0.75rem' }}>
+          {tc('event.tools.stats.sources')}{' '}
+          {stats.sources
+            .map(
+              ({ source, visits }) =>
+                `${
+                  source === 'direct' ? tc('event.tools.stats.direct') : source
+                } (${visits})`
+            )
+            .join(', ')}
+        </Muted>
+      )}
     </Interest>
   );
 }

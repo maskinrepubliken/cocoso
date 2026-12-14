@@ -6,13 +6,39 @@ import { Meteor } from 'meteor/meteor';
 // and never waits: statistics must not get in a visitor's way.
 export type StatKind = 'view' | 'share' | 'calendar' | 'link';
 
-export function track(kind: StatKind = 'view'): void {
+export function track(kind: StatKind = 'view', from?: string): void {
   if (typeof window === 'undefined') {
     return;
   }
-  Meteor.callAsync('trackPage', window.location.pathname, kind).catch(
+  Meteor.callAsync('trackPage', window.location.pathname, kind, from).catch(
     () => undefined
   );
+}
+
+// Where this visit came from, for its first page: the word the link was
+// tagged with (?utm_source=nyhetsbrev), else the name of the site the link
+// was on, else '' (typed, a bookmark, or an app that does not say). Only
+// the site's name is sent, never the address of the page there. Undefined
+// when the page was reached from the site itself, or loaded again.
+function arrivedFrom(): string | undefined {
+  const [navigation] = (window.performance?.getEntriesByType?.('navigation') ||
+    []) as PerformanceNavigationTiming[];
+  if (navigation && navigation.type !== 'navigate') {
+    return undefined;
+  }
+  const tagged = new URLSearchParams(window.location.search).get('utm_source');
+  if (tagged) {
+    return tagged;
+  }
+  if (!document.referrer) {
+    return '';
+  }
+  try {
+    const { hostname } = new URL(document.referrer);
+    return hostname === window.location.hostname ? undefined : hostname;
+  } catch {
+    return '';
+  }
 }
 
 interface RouterLike {
@@ -28,12 +54,13 @@ interface RouterLike {
 /**
  * Count every page opened: the one the visit starts on, and each one
  * navigated to. A change of only the query (a filter, a dialog) is the same
- * page. Also counts presses on links away from the site and on "add to
- * calendar", wherever on the page they are.
+ * page. The first one says where the visit came from. Also counts presses
+ * on links away from the site and on "add to calendar", wherever on the
+ * page they are.
  */
 export function watchPages(router: RouterLike): void {
   let counted = router.state.location.pathname;
-  track('view');
+  track('view', arrivedFrom());
 
   router.subscribe((state) => {
     const { pathname } = state.location;

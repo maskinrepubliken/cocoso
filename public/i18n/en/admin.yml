@@ -503,6 +503,7 @@ stats:
   columns:
     views: Views
     visitors: Visitors
+    visits: Visits
     share: Share
   daily:
     title: Page views per day
@@ -535,6 +536,13 @@ stats:
       about: About the service
       guide: Guide
       newsletters: Newsletters
+  sources:
+    title: Where visitors come from
+    source: Source
+    direct: Direct or unknown
+    note: The site a visitor followed a link from, counted once per visit. "Direct or unknown" is a typed address, a bookmark, or an app that does not say where the link was, which many phone apps do not. A link tagged with ?utm_source=name is counted under that name, wherever it is shared.
+  landings:
+    title: Pages visits begin on
   pages:
     title: Most viewed pages
     page: Page

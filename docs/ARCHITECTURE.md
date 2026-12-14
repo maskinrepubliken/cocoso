@@ -273,6 +273,13 @@ as its first two parts, and an event opened from the calendar as the event.
 Admins, an event's own organizers, bots that name themselves and addresses
 outside the listed sections are not counted.
 
+The first page of a visit also says where the visit came from: the host of
+`document.referrer` (never its path), or the link's `utm_source`, or
+nothing. The server folds the common services' many hosts into one name
+(`sourceOf`) and counts it in `sourceStats`, one document per day, source
+and page the visit began on. A reload or a page reached from the site
+itself is not a new visit.
+
 Visitors are told apart within a day by a hash of the day's salt, the IP
 address and the user agent (`statVisitors`, `statSalts`). Both collections
 have a TTL index of two days, so a hash cannot be made again or traced to
