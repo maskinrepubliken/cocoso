@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   useLocation,
   useMatches,
+  useNavigate,
   useParams,
   useSearchParams,
 } from 'react-router';
@@ -10,6 +11,7 @@ import SettingsIcon from 'lucide-react/dist/esm/icons/settings';
 import { useAtomValue } from 'jotai';
 
 import { parseTitle } from '/imports/api/_utils/shared';
+import { sitePath } from '/imports/api/_utils/paths';
 import { isFeatureEnabled } from '/imports/api/_utils/features';
 import { managesPlace } from '/imports/api/resources/placeAccess';
 import Menu, { MenuItem } from '/imports/ui/generic/Menu';
@@ -134,7 +136,7 @@ interface GearItem {
   param: string;
   label: string;
   isDanger?: boolean;
-  action?: 'viewAs';
+  action?: 'viewAs' | 'manageUser';
   // What the parameter is set to, when not just "true"
   value?: string;
 }
@@ -163,6 +165,13 @@ function useGearItems(editable: Editable | null): GearItem[] {
       param: 'edit',
       label: tc(`entryMenu.edit.${context}`),
     };
+    // An admin: this user in the admin's list of users, where the role
+    // and whether they show among the organizers are set (Members.tsx)
+    const manageUser = {
+      param: 'manageUser',
+      label: tc('entryMenu.manageUser'),
+      action: 'manageUser' as const,
+    };
     // The settings dialog (SettingsModal): one's own, or theirs
     if (context === 'profile') {
       return [
@@ -172,6 +181,7 @@ function useGearItems(editable: Editable | null): GearItem[] {
           value: 'me',
           label: tc('entryMenu.settings.mine'),
         },
+        ...(isAdmin ? [manageUser] : []),
       ];
     }
     const name = item ? displayName(item) : editable.username || '';
@@ -190,6 +200,7 @@ function useGearItems(editable: Editable | null): GearItem[] {
     return [
       editProfile,
       theirSettings,
+      manageUser,
       ...(canViewAs
         ? [
             {
@@ -268,6 +279,8 @@ function useGearItems(editable: Editable | null): GearItem[] {
 export default function EditButton() {
   const [tc] = useTranslation('common');
   const [, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const currentUser = useAtomValue(currentUserAtom);
   const editable = useEditable();
   const gearItems = useGearItems(editable);
 
@@ -318,6 +331,17 @@ export default function EditButton() {
   const select = (item: GearItem) => {
     if (item.action === 'viewAs') {
       viewAs();
+    } else if (item.action === 'manageUser') {
+      // Their dialog in the admin's list of users
+      const username =
+        editable.context === 'profile'
+          ? currentUser?.username
+          : editable.username;
+      navigate(
+        `${sitePath('admin', 'users')}?user=${encodeURIComponent(
+          username || ''
+        )}`
+      );
     } else {
       open(item.param, item.value);
     }

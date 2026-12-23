@@ -185,6 +185,10 @@ entrySheet:
 # The gear in the header on a page one may manage (layout/EditButton.tsx)
 entryMenu:
   label: Manage
+  # An admin on a profile page: that user in the admin's list of users
+  manageUser: Manage in the user list
+  # An admin on the organizers page
+  manageOrganizers: Manage organizers
   edit:
     activities: Edit event
     groups: Edit group

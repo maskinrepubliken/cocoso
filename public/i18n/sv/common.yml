@@ -183,6 +183,10 @@ entrySheet:
 # The gear in the header on a page one may manage (layout/EditButton.tsx)
 entryMenu:
   label: Hantera
+  # An admin on a profile page: that user in the admin's list of users
+  manageUser: Hantera i användarlistan
+  # An admin on the organizers page
+  manageOrganizers: Hantera arrangörer
   edit:
     activities: Redigera evenemang
     groups: Redigera grupp

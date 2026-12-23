@@ -3,10 +3,12 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAtomValue } from 'jotai';
 import CalendarDaysIcon from 'lucide-react/dist/esm/icons/calendar-days';
+import SettingsIcon from 'lucide-react/dist/esm/icons/settings';
 
 import { styled } from '/stitches.config';
 import { Center, Text } from '/imports/ui/core';
-import { siteAtom } from '/imports/state';
+import { roleAtom, siteAtom } from '/imports/state';
+import { sitePath } from '/imports/api/_utils/paths';
 import { getImageUrl } from '/imports/ui/utils/imageHelper';
 
 import PageHeading from './PageHeading';
@@ -138,11 +140,27 @@ export function PersonTile({ user }: { user: any }) {
 
 export default function UsersHybrid({ siteDoc, users }: UsersHybridProps) {
   const site = useAtomValue(siteAtom);
+  const role = useAtomValue(roleAtom);
   const [tc] = useTranslation('common');
 
   return (
     <>
       <PageHeading site={site || siteDoc} listing="people" />
+
+      {/* An admin: the same people in the admin's list of users, where
+          who is an organizer and whose profile shows are set */}
+      {role === 'admin' && (
+        <Center mb="4">
+          <Link
+            className="page-heading-place"
+            style={{ padding: '4px 14px' }}
+            to={`${sitePath('admin', 'users')}?show=organizer`}
+          >
+            <SettingsIcon aria-hidden height={16} width={16} />
+            <span>{tc('entryMenu.manageOrganizers')}</span>
+          </Link>
+        </Center>
+      )}
 
       {users?.length === 0 && (
         <Center p="8">
