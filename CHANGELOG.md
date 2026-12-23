@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.19.0](https://github.com/maskinrepubliken/cocoso/compare/v5.18.0...v5.19.0) (2026-12-23)
+
+
+### Features
+
+* **admin:** manage each user in one dialog, with a link to the profile ([1a5d886](https://github.com/maskinrepubliken/cocoso/commit/1a5d886435411280c12ff77daa63cd0e9034e1be))
+* **people:** link admins from profiles and organizers to the user list ([33994bf](https://github.com/maskinrepubliken/cocoso/commit/33994bff0d994581ff6965ea7c43d3508e9eb9f4))
+
 ## [5.18.0](https://github.com/maskinrepubliken/cocoso/compare/v5.17.0...v5.18.0) (2026-12-14)
 
 
