@@ -67,6 +67,37 @@ events:
   archived: Arkiverat
   draft: Inte publicerat
 
+# A user's row in the members list (Members.tsx)
+row:
+  profile: Profil
+  manage: Hantera
+  organizersPage: Sidan Arrangörer
+
+# Whether someone shows on the organizers page
+listed:
+  yes: Syns bland arrangörerna
+  hidden: Syns inte bland arrangörerna – profilen är dold
+  no: Syns inte bland arrangörerna
+
+# Everything about one user, from "Manage" (UserDialog.tsx)
+dialog:
+  title: Hantera användare
+  viewProfile: Visa profilen
+  role: Behörighet
+  roleHelp:
+    participant: Kan logga in, men inte skapa evenemang eller platser.
+    contributor: Kan skapa evenemang och platser.
+  roleAdminLocked: Admin – kan ändra allt på sajten. En admins behörighet kan inte ändras här.
+  adminConfirm: 'Göra {{ name }} till admin? En admin kan ändra allt på sajten, och det går inte att ångra härifrån.'
+  organizerPage: Arrangörssida
+  isOrganizer: Arrangör
+  isPublic: Visa profilen för andra
+  listedHelp:
+    hidden: Kryssa i ”Visa profilen för andra” för att profilen ska synas på sidan Arrangörer.
+    no: Kryssa i ”Arrangör” för att profilen ska synas på sidan Arrangörer.
+  events: Evenemang
+  more: Mer
+
 joinedAt: Gick med {{ date }}
 
 roles:
@@ -79,7 +110,7 @@ form:
   sort:
     date: Datum för registrering
     user: Användarnamn
-  holder: Användarnamn eller e-post
+  holder: Namn, användarnamn eller e-post
 
 actions:
   contributor: Verifiera

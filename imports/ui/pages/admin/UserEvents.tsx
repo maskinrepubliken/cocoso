@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { Badge, Box, Loader, Modal, Text } from '/imports/ui/core';
+import { Badge, Box, Loader, Text } from '/imports/ui/core';
 import { call } from '/imports/api/_utils/shared';
 import { sitePath } from '/imports/api/_utils/paths';
 import { message } from '/imports/ui/generic/message';
@@ -26,16 +26,10 @@ const day = (date?: string) => (date ? dayjs(date).format('D MMM YYYY') : '');
 // Every event a member or an alias organizes or co-organizes, newest
 // first, each a link to its page (getEventsOfUser). For the admin who is
 // about to change someone's role, hand their events over or remove them.
-export default function UserEvents({
-  user,
-  onClose,
-}: {
-  user: { id: string; username: string; name?: string } | null;
-  onClose: () => void;
-}) {
+// Shown in the user's dialog on the members page (UserDialog.tsx).
+export default function UserEvents({ userId }: { userId?: string }) {
   const [t] = useTranslation('members');
   const [events, setEvents] = useState<UserEvent[] | null>(null);
-  const userId = user?.id;
 
   useEffect(() => {
     let current = true;
@@ -58,14 +52,7 @@ export default function UserEvents({
   const today = dayjs().format('YYYY-MM-DD');
 
   return (
-    <Modal
-      hideFooter
-      id="user-events"
-      open={Boolean(user)}
-      size="lg"
-      title={t('events.title', { name: user?.name || user?.username || '' })}
-      onClose={onClose}
-    >
+    <>
       {!events && <Loader />}
       {events && events.length === 0 && <Text>{t('events.empty')}</Text>}
       {events && events.length > 0 && (
@@ -130,6 +117,6 @@ export default function UserEvents({
           </ul>
         </>
       )}
-    </Modal>
+    </>
   );
 }

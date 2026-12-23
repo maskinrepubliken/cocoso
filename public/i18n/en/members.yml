@@ -67,6 +67,37 @@ events:
   archived: Archived
   draft: Not published
 
+# A user's row in the members list (Members.tsx)
+row:
+  profile: Profile
+  manage: Manage
+  organizersPage: The organizers page
+
+# Whether someone shows on the organizers page
+listed:
+  yes: Shown among the organizers
+  hidden: Not shown among the organizers – the profile is hidden
+  no: Not shown among the organizers
+
+# Everything about one user, from "Manage" (UserDialog.tsx)
+dialog:
+  title: Manage user
+  viewProfile: View the profile
+  role: Permissions
+  roleHelp:
+    participant: Can log in, but not create events or places.
+    contributor: Can create events and places.
+  roleAdminLocked: Admin – can change everything on the site. An admin's role cannot be changed here.
+  adminConfirm: 'Make {{ name }} an admin? An admin can change everything on the site, and this cannot be undone from here.'
+  organizerPage: Organizer page
+  isOrganizer: Organizer
+  isPublic: Show the profile to others
+  listedHelp:
+    hidden: Tick "Show the profile to others" for the profile to appear on the organizers page.
+    no: Tick "Organizer" for the profile to appear on the organizers page.
+  events: Events
+  more: More
+
 joinedAt: joined {{ date }}
 
 roles:
@@ -79,7 +110,7 @@ form:
   sort:
     date: Date joined
     user: Username
-  holder: username or email
+  holder: Name, username or email
 
 actions:
   contributor: Verify

@@ -103,6 +103,7 @@ Meteor.methods({
           fields: {
             username: 1,
             firstName: 1,
+            lastName: 1,
             emails: 1,
             avatar: 1,
             isAlias: 1,
@@ -127,7 +128,10 @@ Meteor.methods({
         isOrganizer: Boolean(m.isOrganizer),
         // An organizer profile without a login (user.alias.js)
         isAlias: Boolean(user?.isAlias),
-        name: user?.firstName,
+        // Shown on the organizers page, as LISTED_AS_ORGANIZER has it
+        isListed: Boolean(m.isPublic && (m.isOrganizer || m.role === 'admin')),
+        // As the profile page shows it; an alias has only a first name
+        name: [user?.firstName, user?.lastName].filter(Boolean).join(' '),
         // Made from an alias, and not yet logged in to
         isInvited: Boolean(user?.invitedAt && !user?.termsAcceptedAt),
       };
