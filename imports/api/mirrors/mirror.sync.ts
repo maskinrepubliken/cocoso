@@ -28,7 +28,8 @@ import { fetchBioSeEvents } from './bioSe';
  *
  * - New at the source: added, public and published, with sign-up closed
  *   (people sign up or buy their ticket at the source; the text links
- *   there). The source's events with the same title and text (a
+ *   there). The source's events with the same title and text, for a
+ *   library also nearly the same text (a
  *   library's weekly "Tekniksupport", a film's screenings) are one event
  *   here with an occasion for each (groupEvents); occasions already held
  *   stay on it when the source stops listing them.
@@ -202,25 +203,67 @@ const externalIdsOf = (activity: any): string[] =>
     ? activity.mirror.externalIds
     : [activity?.mirror?.externalId].filter(Boolean);
 
+// The words of a text, without its tags
+const wordsOf = (html: string) =>
+  new Set(
+    html
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean)
+  );
+
+// How alike two texts are: the share of their words that both have
+// (1 for the same words, 0 for none in common)
+export function likeness(a: string, b: string) {
+  const [wordsA, wordsB] = [wordsOf(a), wordsOf(b)];
+  const shared = [...wordsA].filter((word) => wordsB.has(word)).length;
+  const all = wordsA.size + wordsB.size - shared;
+  return all === 0 ? 1 : shared / all;
+}
+
+// From how alike two of a library's texts count as the same event's. A
+// course whose text lists the dates left ("19 januari" gone from the
+// later one) is far above it; two weeks of "After School" with a game
+// each are far below.
+const SAME_TEXT = 0.8;
+
 // The source's events as the events they become here, each with its
 // occasions in order. A library lists every time of "Tekniksupport" or
-// "Högläsning" as an event of its own; those with the same title and
-// text are one event here, with an occasion for each. So are a film's
-// screenings at a cinema, whose text is the film's and how it is shown
-// (language, subtitles, screen): a dubbed and a subtitled showing are two
-// events. A cancelled time stands alone, since it is the event that is
-// cancelled here, not one of its occasions.
-export function groupEvents(events: SourceEvent[]): SourceEvent[][] {
-  const groups = new Map<string, SourceEvent[]>();
-  events.forEach((event) => {
-    const key = event.isCancelled
-      ? `one ${event.id}`
-      : `same ${event.title.trim().toLowerCase()}\n${event.description.trim()}`;
-    groups.set(key, [...(groups.get(key) || []), event]);
-  });
-  return [...groups.values()].map((group) =>
-    group.sort((a, b) => a.start.getTime() - b.start.getTime())
-  );
+// "Högläsning" as an event of its own; those with the same title and the
+// same text, or nearly (SAME_TEXT), are one event here, with an occasion
+// for each and the next occasion's text. So are a film's screenings at a
+// cinema, but only with the very same text: it holds how the film is
+// shown (language, subtitles, screen), and a dubbed and a subtitled
+// showing are two events. A cancelled time stands alone, since it is the
+// event that is cancelled here, not one of its occasions.
+export function groupEvents(
+  events: SourceEvent[],
+  kind: MirrorDoc['kind']
+): SourceEvent[][] {
+  const isSameText = (a: string, b: string) =>
+    a.trim() === b.trim() || (kind !== 'bio-se' && likeness(a, b) >= SAME_TEXT);
+  const groups: SourceEvent[][] = [];
+  [...events]
+    .sort((a, b) => a.start.getTime() - b.start.getTime())
+    .forEach((event) => {
+      const title = event.title.trim().toLowerCase();
+      const group =
+        !event.isCancelled &&
+        groups.find(
+          ([first]) =>
+            !first.isCancelled &&
+            first.title.trim().toLowerCase() === title &&
+            isSameText(first.description, event.description)
+        );
+      if (group) {
+        group.push(event);
+      } else {
+        groups.push([event]);
+      }
+    });
+  return groups;
 }
 
 // Which event here each group goes on as: the one already holding most of
@@ -381,7 +424,8 @@ export async function syncMirror(
         return false;
       }
       return true;
-    })
+    }),
+    mirror.kind
   );
   detached.forEach((activity: any) => {
     const first = activity.datesAndTimes?.[0];
