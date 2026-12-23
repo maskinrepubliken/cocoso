@@ -28,9 +28,10 @@ import { fetchBioSeEvents } from './bioSe';
  *
  * - New at the source: added, public and published, with sign-up closed
  *   (people sign up or buy their ticket at the source; the text links
- *   there). A library's events with the same title and text are one
- *   event here with an occasion for each (groupEvents); occasions already
- *   held stay on it when the source stops listing them.
+ *   there). The source's events with the same title and text (a
+ *   library's weekly "Tekniksupport", a film's screenings) are one event
+ *   here with an occasion for each (groupEvents); occasions already held
+ *   stay on it when the source stops listing them.
  * - Changed: title, text, time, picture and kinds rewritten. Those
  *   following are not told; the source is where the event is kept.
  * - Cancelled at the source: marked cancelled (setActivityCancelled), which
@@ -204,22 +205,17 @@ const externalIdsOf = (activity: any): string[] =>
 // The source's events as the events they become here, each with its
 // occasions in order. A library lists every time of "Tekniksupport" or
 // "Högläsning" as an event of its own; those with the same title and
-// text are one event here, with an occasion for each. A cancelled time
-// stands alone, since it is the event that is cancelled here, not one of
-// its occasions. A cinema's screenings stay one event each, with a
-// ticket link of their own.
-export function groupEvents(
-  events: SourceEvent[],
-  kind: MirrorDoc['kind']
-): SourceEvent[][] {
+// text are one event here, with an occasion for each. So are a film's
+// screenings at a cinema, whose text is the film's and how it is shown
+// (language, subtitles, screen): a dubbed and a subtitled showing are two
+// events. A cancelled time stands alone, since it is the event that is
+// cancelled here, not one of its occasions.
+export function groupEvents(events: SourceEvent[]): SourceEvent[][] {
   const groups = new Map<string, SourceEvent[]>();
   events.forEach((event) => {
-    const key =
-      kind === 'bio-se' || event.isCancelled
-        ? `one ${event.id}`
-        : `same ${event.title
-            .trim()
-            .toLowerCase()}\n${event.description.trim()}`;
+    const key = event.isCancelled
+      ? `one ${event.id}`
+      : `same ${event.title.trim().toLowerCase()}\n${event.description.trim()}`;
     groups.set(key, [...(groups.get(key) || []), event]);
   });
   return [...groups.values()].map((group) =>
@@ -385,8 +381,7 @@ export async function syncMirror(
         return false;
       }
       return true;
-    }),
-    mirror.kind
+    })
   );
   detached.forEach((activity: any) => {
     const first = activity.datesAndTimes?.[0];
@@ -418,10 +413,13 @@ export async function syncMirror(
       ])
     );
     // The source lists only what is still to come; the occasions already
-    // held stay on the event
+    // held stay on the event (bio.se may drop a screening as it begins)
     const held = (before?.datesAndTimes || []).filter(
       (d: any) =>
-        !sourceKeys.has(dateKey(d)) && `${d.endDate} ${d.endTime}` <= nowEdge
+        !sourceKeys.has(dateKey(d)) &&
+        (mirror.kind === 'bio-se'
+          ? `${d.startDate} ${d.startTime}`
+          : `${d.endDate} ${d.endTime}`) <= nowEdge
     );
     const datesAndTimes = [
       ...held,

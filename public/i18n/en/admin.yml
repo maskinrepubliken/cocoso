@@ -283,7 +283,7 @@ mirrors:
       bio-se: Cinema screenings (bio.se)
     cinema:
       label: Cinema
-      helper: The cinema at bio.se whose programme is copied. Every screening becomes an event.
+      helper: The cinema at bio.se whose programme is copied. Each film becomes an event, with an occasion for every screening.
       loading: Fetching the cinemas from bio.se…
       failed: The cinemas could not be fetched from bio.se. Close this and try again in a while.
     cinemaUrl:

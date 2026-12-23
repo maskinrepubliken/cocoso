@@ -283,7 +283,7 @@ mirrors:
       bio-se: Bioföreställningar (bio.se)
     cinema:
       label: Biograf
-      helper: Biografen på bio.se vars program hämtas. Varje föreställning blir ett evenemang.
+      helper: Biografen på bio.se vars program hämtas. Varje film blir ett evenemang, med ett tillfälle för varje föreställning.
       loading: Hämtar biograferna från bio.se…
       failed: Biograferna kunde inte hämtas från bio.se. Stäng och försök igen om en stund.
     cinemaUrl:

@@ -13,7 +13,8 @@ import type { MirrorDoc } from './mirror';
  * The API is not a documented one and may change without notice; a mirror
  * that can no longer read it fails and removes nothing.
  *
- * One screening becomes one event. Server only.
+ * A film's screenings become one event with an occasion for each
+ * (groupEvents in mirror.sync.ts). Server only.
  */
 
 const SITE = 'https://www.bio.se';

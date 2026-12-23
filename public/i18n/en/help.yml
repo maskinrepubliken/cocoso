@@ -372,7 +372,7 @@ pages:
           - "A town shows only when it is **Published**. Under **Content of the start page** you can add a composable page with text and pictures of your own. A town can be deleted only when no content belongs to it."
       - title: Mirrors
         body:
-          - "A mirror fetches events from another calendar once an hour. Today there are two kinds of sources: the library's events (Axiell calendar) and cinema screenings from bio.se. Recurring library events with the same title and text, such as a weekly tech support, become one event with several occasions."
+          - "A mirror fetches events from another calendar once an hour. Today there are two kinds of sources: the library's events (Axiell calendar) and cinema screenings from bio.se. Recurring library events with the same title and text, such as a weekly tech support, become one event with several occasions, and so do a film's screenings."
           - "With **New mirror** you give the source, which **Place** the events are held at and which account is the **Organizer**. The account needs an email or a phone number in its profile."
           - "Press **Preview** before you turn a new mirror on, to see what would be fetched. **Sync now** fetches at once. Every row says how the latest fetch went: how many new, changed and removed, or why it failed."
       - title: Mailings

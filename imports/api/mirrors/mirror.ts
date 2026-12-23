@@ -14,7 +14,7 @@ import Activities from '../activities/activity';
  * The kinds:
  * - `axiell-events` reads the open event API behind Axiell Arena library
  *   sites, such as Knallebiblioteken's calendar (axiell.ts).
- * - `bio-se` reads a cinema's screenings at bio.se, one event for each
+ * - `bio-se` reads a cinema's screenings at bio.se, one event for each film
  *   (bioSe.ts).
  */
 export type MirrorKind = 'axiell-events' | 'bio-se';
