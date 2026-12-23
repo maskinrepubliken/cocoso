@@ -372,7 +372,7 @@ pages:
           - "En ort syns först när den är **Publicerad**. Under **Innehåll på startsidan** kan du lägga till en komponerbar sida med egen text och egna bilder. En ort kan bara raderas när inget innehåll hör till den."
       - title: Speglingar
         body:
-          - "En spegling hämtar evenemang från en annan kalender en gång i timmen. I dag finns två sorters källor: bibliotekets evenemang (Axiell-kalender) och bioföreställningar från bio.se."
+          - "En spegling hämtar evenemang från en annan kalender en gång i timmen. I dag finns två sorters källor: bibliotekets evenemang (Axiell-kalender) och bioföreställningar från bio.se. Återkommande biblioteksevenemang med samma titel och text, som en veckovis tekniksupport, blir ett evenemang med flera tillfällen."
           - "Med **Ny spegling** anger du källan, vilken **Plats** evenemangen hålls på och vilket konto som står som **Arrangör**. Kontot behöver e-post eller telefon i sin profil."
           - "Tryck på **Förhandsgranska** innan du slår på en ny spegling, så ser du vad som skulle hämtas. **Synka nu** hämtar direkt. På varje rad står hur den senaste hämtningen gick: hur många nya, ändrade och borttagna, eller varför den misslyckades."
       - title: Utskick

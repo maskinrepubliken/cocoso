@@ -28,7 +28,9 @@ import { fetchBioSeEvents } from './bioSe';
  *
  * - New at the source: added, public and published, with sign-up closed
  *   (people sign up or buy their ticket at the source; the text links
- *   there).
+ *   there). A library's events with the same title and text are one
+ *   event here with an occasion for each (groupEvents); occasions already
+ *   held stay on it when the source stops listing them.
  * - Changed: title, text, time, picture and kinds rewritten. Those
  *   following are not told; the source is where the event is kept.
  * - Cancelled at the source: marked cancelled (setActivityCancelled), which
@@ -185,6 +187,79 @@ function datesOf(event: SourceEvent) {
   };
 }
 
+const dateKey = (d: {
+  startDate: string;
+  startTime: string;
+  endDate: string;
+  endTime: string;
+}) => `${d.startDate} ${d.startTime} ${d.endDate} ${d.endTime}`;
+
+// The source's events an event here was made of: one, or every occasion
+// still to come at its last run
+const externalIdsOf = (activity: any): string[] =>
+  activity?.mirror?.externalIds?.length
+    ? activity.mirror.externalIds
+    : [activity?.mirror?.externalId].filter(Boolean);
+
+// The source's events as the events they become here, each with its
+// occasions in order. A library lists every time of "Tekniksupport" or
+// "Högläsning" as an event of its own; those with the same title and
+// text are one event here, with an occasion for each. A cancelled time
+// stands alone, since it is the event that is cancelled here, not one of
+// its occasions. A cinema's screenings stay one event each, with a
+// ticket link of their own.
+export function groupEvents(
+  events: SourceEvent[],
+  kind: MirrorDoc['kind']
+): SourceEvent[][] {
+  const groups = new Map<string, SourceEvent[]>();
+  events.forEach((event) => {
+    const key =
+      kind === 'bio-se' || event.isCancelled
+        ? `one ${event.id}`
+        : `same ${event.title
+            .trim()
+            .toLowerCase()}\n${event.description.trim()}`;
+    groups.set(key, [...(groups.get(key) || []), event]);
+  });
+  return [...groups.values()].map((group) =>
+    group.sort((a, b) => a.start.getTime() - b.start.getTime())
+  );
+}
+
+// Which event here each group goes on as: the one already holding most of
+// its occasions, each event here for one group at most. Events that have
+// become occasions of another are left unclaimed.
+export function claimActivities(
+  groups: SourceEvent[][],
+  owners: Map<string, any>
+): Map<SourceEvent[], any> {
+  const shares: { group: SourceEvent[]; activity: any; count: number }[] = [];
+  groups.forEach((group) => {
+    const counts = new Map<any, number>();
+    group.forEach((event) => {
+      const owner = owners.get(event.id);
+      if (owner) {
+        counts.set(owner, (counts.get(owner) || 0) + 1);
+      }
+    });
+    counts.forEach((count, activity) =>
+      shares.push({ group, activity, count })
+    );
+  });
+  const claimed = new Map<SourceEvent[], any>();
+  const taken = new Set<any>();
+  shares
+    .sort((a, b) => b.count - a.count)
+    .forEach(({ group, activity }) => {
+      if (!claimed.has(group) && !taken.has(activity)) {
+        claimed.set(group, activity);
+        taken.add(activity);
+      }
+    });
+  return claimed;
+}
+
 // The source's picture, made into Cocoso's sizes and stored with the
 // event's own pictures; returns the full size's address
 async function storePicture(
@@ -252,6 +327,8 @@ export interface MirrorRunResult {
     startDate: string;
     startTime: string;
     endTime: string;
+    // How many occasions still to come, the first of them given above
+    occasions: number;
     kinds: string[];
     isCancelled: boolean;
   }[];
@@ -282,8 +359,10 @@ export async function syncMirror(
   const existing = await Activities.find({
     'mirror.mirrorId': mirror._id,
   }).fetchAsync();
-  const byExternalId = new Map(
-    existing.map((activity: any) => [activity.mirror.externalId, activity])
+  // Which event here each of the source's events is part of
+  const owners = new Map<string, any>();
+  existing.forEach((activity: any) =>
+    externalIdsOf(activity).forEach((id) => owners.set(id, activity))
   );
 
   const result: MirrorRunResult = {
@@ -292,25 +371,70 @@ export async function syncMirror(
     removed: 0,
     ...(dryRun ? { preview: [] } : {}),
   };
-  const seen = new Set<string>();
+  const now = localDateTime(new Date());
+  const nowEdge = `${now.date} ${now.time}`;
 
-  for (const event of events) {
-    seen.add(event.id);
-    const before: any = byExternalId.get(event.id);
-    const dates = datesOf(event);
+  // What its organizer has detached is left alone, with the source's
+  // events it was made of
+  const detached = new Set<any>();
+  const groups = groupEvents(
+    events.filter((event) => {
+      const owner = owners.get(event.id);
+      if (owner?.mirror?.isDetached) {
+        detached.add(owner);
+        return false;
+      }
+      return true;
+    }),
+    mirror.kind
+  );
+  detached.forEach((activity: any) => {
+    const first = activity.datesAndTimes?.[0];
+    result.preview?.push({
+      action: 'detached',
+      title: activity.title,
+      startDate: first?.startDate || '',
+      startTime: first?.startTime || '',
+      endTime: first?.endTime || '',
+      occasions: activity.datesAndTimes?.length || 1,
+      kinds: activity.kinds || [],
+      isCancelled: Boolean(activity.cancelledAt),
+    });
+  });
+  const claimed = claimActivities(groups, owners);
+  let failed = 0;
+
+  for (const group of groups) {
+    // The next occasion speaks for the event: its page at the source is
+    // the one linked, and its picture and tags are the event's
+    const event = group[0];
+    const before: any = claimed.get(group);
+    const sourceDates = group.map(datesOf);
+    const sourceKeys = new Set(sourceDates.map(dateKey));
+    const attendeesBefore = new Map<string, any[]>(
+      (before?.datesAndTimes || []).map((d: any) => [
+        dateKey(d),
+        d.attendees || [],
+      ])
+    );
+    // The source lists only what is still to come; the occasions already
+    // held stay on the event
+    const held = (before?.datesAndTimes || []).filter(
+      (d: any) =>
+        !sourceKeys.has(dateKey(d)) && `${d.endDate} ${d.endTime}` <= nowEdge
+    );
+    const datesAndTimes = [
+      ...held,
+      // Sign-ups made here before stay with their date
+      ...sourceDates.map((d) => ({
+        ...d,
+        attendees: attendeesBefore.get(dateKey(d)) || [],
+      })),
+    ].sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
+    const dates = sourceDates[0];
+    const externalIds = group.map((e) => e.id);
     const kinds = kindsForTags(event.tags, mirror.defaultKinds);
     const longDescription = describe(event, mirror);
-
-    if (before?.mirror?.isDetached) {
-      result.preview?.push({
-        action: 'detached',
-        title: before.title,
-        ...dates,
-        kinds,
-        isCancelled: event.isCancelled,
-      });
-      continue;
-    }
 
     const changed =
       !before ||
@@ -318,17 +442,9 @@ export async function syncMirror(
       before.authorId !== organizer._id ||
       before.title !== event.title ||
       before.longDescription !== longDescription ||
-      JSON.stringify(
-        (before.datesAndTimes || []).map((d: any) => [
-          d.startDate,
-          d.startTime,
-          d.endDate,
-          d.endTime,
-        ])
-      ) !==
-        JSON.stringify([
-          [dates.startDate, dates.startTime, dates.endDate, dates.endTime],
-        ]) ||
+      JSON.stringify((before.datesAndTimes || []).map(dateKey)) !==
+        JSON.stringify(datesAndTimes.map(dateKey)) ||
+      JSON.stringify(externalIdsOf(before)) !== JSON.stringify(externalIds) ||
       JSON.stringify(before.kinds || []) !== JSON.stringify(kinds) ||
       (before.mirror?.imageSource || '') !== (event.imageUrl || '');
     const cancelChanged =
@@ -343,6 +459,7 @@ export async function syncMirror(
           : 'keep',
         title: event.title,
         ...dates,
+        occasions: group.length,
         kinds,
         isCancelled: event.isCancelled,
       });
@@ -372,6 +489,7 @@ export async function syncMirror(
         mirrorId: mirror._id,
         kind: mirror.kind,
         externalId: event.id,
+        externalIds,
         sourceUrl: sourceUrl(event, mirror),
         ...(event.modifiedAt ? { sourceModifiedAt: event.modifiedAt } : {}),
         ...(event.imageUrl ? { imageSource: event.imageUrl } : {}),
@@ -390,7 +508,7 @@ export async function syncMirror(
           resource: resource.label,
           ...(resource.locationId ? { locationId: resource.locationId } : {}),
           isMunicipalityOnly: false,
-          datesAndTimes: [{ ...dates, attendees: [] }],
+          datesAndTimes,
           isPublicActivity: true,
           isPublished: true,
           isSentForReview: false,
@@ -422,13 +540,7 @@ export async function syncMirror(
               longDescription,
               images,
               kinds,
-              // Sign-ups made here before stay with the date
-              datesAndTimes: [
-                {
-                  ...dates,
-                  attendees: before.datesAndTimes?.[0]?.attendees || [],
-                },
-              ],
+              datesAndTimes,
               mirror: mirrorFields,
               latestUpdate: new Date(),
             },
@@ -445,6 +557,7 @@ export async function syncMirror(
       }
     } catch (error) {
       // One event that fails doesn't stop the others
+      failed += 1;
       console.error(
         `[mirror] ${mirror.name}: ${event.id} failed`,
         (error as Error)?.message
@@ -452,13 +565,14 @@ export async function syncMirror(
     }
   }
 
-  // Gone from the source while still to come: deleted. An empty answer
-  // with events still to come here is more likely a fault at the source,
-  // so nothing is deleted on it.
-  const now = localDateTime(new Date());
+  // Not among the source's events any more while still to come: deleted,
+  // whether gone from the source or now an occasion of another event here.
+  // An empty answer with events still to come here is more likely a fault
+  // at the source, so nothing is deleted on it.
+  const kept = new Set<any>(claimed.values());
   const gone = existing.filter(
     (activity: any) =>
-      !seen.has(activity.mirror.externalId) &&
+      !kept.has(activity) &&
       !activity.mirror.isDetached &&
       isStillToCome(activity, now, mirror.kind === 'bio-se')
   );
@@ -467,6 +581,11 @@ export async function syncMirror(
       'empty-source',
       'The source listed no events; none were removed'
     );
+  }
+  // Nor on a run where an event could not be written: what would be
+  // deleted may be occasions the failed one was to take over
+  if (failed > 0) {
+    return result;
   }
   result.removed = gone.length;
   if (!dryRun) {

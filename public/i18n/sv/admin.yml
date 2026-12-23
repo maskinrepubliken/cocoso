@@ -269,6 +269,7 @@ mirrors:
     button: Förhandsgranska
     title: Det här skulle en synkning göra nu
     summary: "{{ created }} nya, {{ updated }} ändrade och {{ removed }} borttagna. Inget är sparat."
+    occasions: "{{ count }} tillfällen, det första:"
     action:
       create: Ny
       update: Ändrad

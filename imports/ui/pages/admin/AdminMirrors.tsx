@@ -66,6 +66,7 @@ interface PreviewRow {
   startDate: string;
   startTime: string;
   endTime: string;
+  occasions: number;
   kinds: string[];
   isCancelled: boolean;
 }
@@ -512,6 +513,10 @@ function PreviewTable({ preview }: { preview: Preview }) {
                   </Badge>
                 </td>
                 <td style={{ padding: '0.35rem 0.5rem', whiteSpace: 'nowrap' }}>
+                  {row.occasions > 1 &&
+                    `${t('mirrors.preview.occasions', {
+                      count: row.occasions,
+                    })} `}
                   {dayjs(row.startDate).format('D MMM')} {row.startTime}–
                   {row.endTime}
                 </td>

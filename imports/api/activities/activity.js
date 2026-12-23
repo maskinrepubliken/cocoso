@@ -105,6 +105,10 @@ Activities.schema = new SimpleSchema({
   'mirror.mirrorId': { type: String },
   'mirror.kind': { type: String, optional: true },
   'mirror.externalId': { type: String },
+  // Every event at the source this one's occasions still to come are,
+  // when it is several there (the first is externalId)
+  'mirror.externalIds': { type: Array, optional: true },
+  'mirror.externalIds.$': { type: String },
   // The event's own page at the source
   'mirror.sourceUrl': { type: String, optional: true },
   'mirror.sourceModifiedAt': { type: Date, optional: true },

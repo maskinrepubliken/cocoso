@@ -269,6 +269,7 @@ mirrors:
     button: Preview
     title: What a sync would do now
     summary: "{{ created }} new, {{ updated }} changed and {{ removed }} removed. Nothing has been saved."
+    occasions: "{{ count }} occasions, the first:"
     action:
       create: New
       update: Changed
