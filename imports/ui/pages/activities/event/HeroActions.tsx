@@ -63,7 +63,7 @@ interface HeroActionsProps {
     cancelledAt?: Date;
     isRegistrationDisabled?: boolean;
     isRegistrationEnabled?: boolean;
-    mirror?: { kind?: string; sourceUrl?: string };
+    mirror?: { kind?: string; sourceUrl?: string; hasSignUp?: boolean };
   };
   occurrence: Occurrence;
 }
@@ -84,7 +84,13 @@ export default function HeroActions({
   const registrationClosed =
     Boolean(activity.isRegistrationDisabled) ||
     activity.isRegistrationEnabled === false;
-  const sourceUrl = registrationClosed ? activity.mirror?.sourceUrl : null;
+  // Copied from another calendar (a mirror): sign-up is there, or for a
+  // cinema's screening the tickets, when the source has any for the event
+  const sourceUrl =
+    registrationClosed &&
+    (activity.mirror?.kind === 'bio-se' || activity.mirror?.hasSignUp)
+      ? activity.mirror?.sourceUrl
+      : null;
   const sourceHost = sourceUrl
     ? new URL(sourceUrl).hostname.replace(/^www\./, '')
     : '';

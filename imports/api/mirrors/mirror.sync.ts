@@ -28,7 +28,8 @@ import { fetchBioSeEvents } from './bioSe';
  *
  * - New at the source: added, public and published, with sign-up closed
  *   (people sign up or buy their ticket at the source; the text links
- *   there). The source's events with the same title and text, for a
+ *   there, and the page offers it when the source has sign-up for the
+ *   event, mirror.hasSignUp). The source's events with the same title and text, for a
  *   library also nearly the same text (a
  *   library's weekly "Tekniksupport", a film's screenings) are one event
  *   here with an occasion for each (groupEvents); occasions already held
@@ -123,12 +124,17 @@ export function localDateTime(when: Date) {
 
 // The source's text as Cocoso stores it: its paragraphs, lists and links,
 // without the inline fonts and sizes of the editor it was written in, and
-// a last line linking to the event at the source. A cinema's screening
+// a last line linking to the event at the source, which says to sign up
+// there only when the source has sign-up for it. A cinema's screening
 // also links to the cinema's own site, when the mirror has it.
 export function describe(event: SourceEvent, mirror: MirrorDoc) {
   const isCinema = mirror.kind === 'bio-se';
   const link = `<p><a href="${escapeHtml(sourceUrl(event, mirror))}">${
-    isCinema ? 'Läs mer och köp biljett hos' : 'Läs mer och anmäl dig hos'
+    isCinema
+      ? 'Läs mer och köp biljett hos'
+      : event.hasSignUp
+      ? 'Läs mer och anmäl dig hos'
+      : 'Läs mer hos'
   } ${escapeHtml(mirror.sourceName)} →</a></p>`;
   const cinemaLink =
     isCinema && mirror.cinemaUrl
@@ -474,6 +480,7 @@ export async function syncMirror(
       })),
     ].sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
     const dates = sourceDates[0];
+    const hasSignUp = group.some((e) => e.hasSignUp);
     const externalIds = group.map((e) => e.id);
     const kinds = kindsForTags(event.tags, mirror.defaultKinds);
     const longDescription = describe(event, mirror);
@@ -488,6 +495,7 @@ export async function syncMirror(
         JSON.stringify(datesAndTimes.map(dateKey)) ||
       JSON.stringify(externalIdsOf(before)) !== JSON.stringify(externalIds) ||
       JSON.stringify(before.kinds || []) !== JSON.stringify(kinds) ||
+      before.mirror?.hasSignUp !== hasSignUp ||
       (before.mirror?.imageSource || '') !== (event.imageUrl || '');
     const cancelChanged =
       Boolean(before) && event.isCancelled !== Boolean(before.cancelledAt);
@@ -532,6 +540,7 @@ export async function syncMirror(
         kind: mirror.kind,
         externalId: event.id,
         externalIds,
+        hasSignUp,
         sourceUrl: sourceUrl(event, mirror),
         ...(event.modifiedAt ? { sourceModifiedAt: event.modifiedAt } : {}),
         ...(event.imageUrl ? { imageSource: event.imageUrl } : {}),

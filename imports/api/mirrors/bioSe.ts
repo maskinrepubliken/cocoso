@@ -222,6 +222,7 @@ export async function fetchBioSeEvents(
               ? String(movie.poster_url)
               : undefined,
           tags: [],
+          hasSignUp: true,
           url: sessionId
             ? `${page}?cinemaId=${mirror.cinemaId}&sessionId=${sessionId}`
             : page,

@@ -151,7 +151,12 @@ interface RegistrationSectionProps {
     isRegistrationDisabled?: boolean;
     isRegistrationEnabled?: boolean;
     cancelledAt?: Date;
-    mirror?: { kind?: string; sourceUrl?: string; isDetached?: boolean };
+    mirror?: {
+      kind?: string;
+      sourceUrl?: string;
+      hasSignUp?: boolean;
+      isDetached?: boolean;
+    };
   };
   occurrence: Occurrence;
   occurrenceIndex: number;
@@ -298,10 +303,14 @@ export default function RegistrationSection({
   // Called off: no new sign-ups, but one made can still be undone below
   const isCancelled = Boolean(activity.cancelledAt);
   const canSignUp = !isCancelled && !registrationClosed && !isPast && !isFull;
-  // Copied from another calendar (a mirror): sign-up is there, or for a
-  // cinema's screening the tickets
   const isScreening = activity.mirror?.kind === 'bio-se';
-  const sourceUrl = registrationClosed ? activity.mirror?.sourceUrl : null;
+  // Copied from another calendar (a mirror): sign-up is there, or for a
+  // cinema's screening the tickets, when the source has any for the event
+  const sourceUrl =
+    registrationClosed &&
+    (activity.mirror?.kind === 'bio-se' || activity.mirror?.hasSignUp)
+      ? activity.mirror?.sourceUrl
+      : null;
   const sourceHost = sourceUrl
     ? new URL(sourceUrl).hostname.replace(/^www\./, '')
     : '';

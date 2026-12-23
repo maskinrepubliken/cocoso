@@ -25,6 +25,8 @@ export interface SourceEvent {
   modifiedAt?: Date;
   imageUrl?: string;
   tags: string[];
+  // Whether people sign up for it, or buy a ticket, at the source
+  hasSignUp: boolean;
   // The event's own page at the source, when the source gives it whole;
   // without it the mirror's eventUrl is filled in with the id
   url?: string;
@@ -82,6 +84,8 @@ function toSourceEvent(hit: any): SourceEvent | null {
     modifiedAt: hit.modifiedDate ? new Date(hit.modifiedDate) : undefined,
     imageUrl: image?.imageUrl || undefined,
     tags: Array.isArray(event.tags) ? event.tags.map(String) : [],
+    // Most of a library's events are drop-in
+    hasSignUp: event.registerable === true,
   };
 }
 

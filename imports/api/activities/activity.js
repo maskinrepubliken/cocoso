@@ -115,6 +115,9 @@ Activities.schema = new SimpleSchema({
   // The source's picture the stored one was made from
   'mirror.imageSource': { type: String, optional: true },
   'mirror.syncedAt': { type: Date, optional: true },
+  // Whether people sign up (or buy a ticket) for it at the source; without
+  // it the event's page offers no sign-up there
+  'mirror.hasSignUp': { type: Boolean, optional: true },
   // Left alone by the mirror from now on, with its own edits kept
   'mirror.isDetached': { type: Boolean, optional: true },
 
